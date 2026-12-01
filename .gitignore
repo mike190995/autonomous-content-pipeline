@@ -1,0 +1,43 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+service_account*.json
+*.pem
+*.key
+
+# Virtual environments
+.venv/
+.venv*/
+env/
+venv/
+ENV/
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node & Remotion
+node_modules/
+.remotion/
+out/
+build/
+dist/
+
+# Pipeline data, browser profiles, and local checkpoints
+data/
+checkpoints/
+assets/
+output/
+*.mp4
+*.wav
+*.mp3
+*.webm
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

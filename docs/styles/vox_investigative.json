@@ -1,0 +1,55 @@
+{
+  "style_id": "vox_investigative",
+  "style_name": "Vox Annotation Journalism",
+  "base_archetype": "A5",
+  "typography": {
+    "primary_font": "Space Grotesk",
+    "secondary_font": "Instrument Serif",
+    "pairings": "Space Grotesk, Instrument Serif",
+    "scale_ratio": 3.0,
+    "max_text_slots": 2,
+    "max_words_per_frame": 8,
+    "alignment": "asymmetric_left",
+    "casing": "Sentence case"
+  },
+  "motion_physics": {
+    "easing_curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "entry_duration_ms": 480,
+    "frame_step_fps": 30,
+    "ambient_drift": "1.2% 3D tilted document pan and pull-quote lift",
+    "transition_type": "hard_cut"
+  },
+  "stage_and_camera": {
+    "background_texture": "newsprint_grid_#F5F2EB",
+    "palette": {
+      "bg": "#F5F2EB",
+      "bg_secondary": "#E8E3D8",
+      "fg": "#141413",
+      "accent": "#FACC15",
+      "accent_secondary": "#E11D48",
+      "surface": "#FFFFFF"
+    },
+    "camera_rig": "continuous_2d_pan",
+    "negative_space_pct": 40
+  },
+  "asset_policy": {
+    "primary_asset_type": "archival_cutout",
+    "materiality_pass": "ARCHIVAL_WINDOW",
+    "primitive_ban_rule": "Use real document excerpts, tilted archival pages, and yellow highlighter sweep masks; never build dark SaaS HUD cards.",
+    "banned_primitives": [
+      "raw_svg_shapes",
+      "neon_gradients",
+      "dark_saas_cards",
+      "generic_emoji"
+    ]
+  },
+  "audio_grammar": {
+    "sfx_palette": "marker highlighter sweep, newsprint rustle, mechanical typewriter clack, subtle paper snap",
+    "music_rules": "investigative pizzicato strings, warm analog tape pulse, clean midrange vocal pocket",
+    "banned_audio": [
+      "edm drop",
+      "laser zap",
+      "sci-fi UI blip"
+    ]
+  }
+}

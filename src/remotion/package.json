@@ -1,0 +1,22 @@
+{
+  "name": "content-pipeline-remotion",
+  "version": "1.0.0",
+  "description": "Kinetic motion graphics and animated schematics for social video pipeline",
+  "scripts": {
+    "build": "remotion bundle",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@remotion/cli": "^4.0.218",
+    "@remotion/google-fonts": "^4.0.529",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.218"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "style_id": "magnates_docu_parallax",
+  "style_name": "Cinematic 3-Plane Documentary Parallax",
+  "base_archetype": "A7",
+  "typography": {
+    "primary_font": "Cabinet Grotesk",
+    "secondary_font": "Instrument Serif",
+    "pairings": "Cabinet Grotesk, Instrument Serif",
+    "scale_ratio": 4.0,
+    "max_text_slots": 2,
+    "max_words_per_frame": 6,
+    "alignment": "center_monumental",
+    "casing": "UPPERCASE"
+  },
+  "motion_physics": {
+    "easing_curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "entry_duration_ms": 750,
+    "frame_step_fps": 30,
+    "ambient_drift": "3-plane 2.5D Z-dolly (BG 0.96x, Subject 1.10x, FG 1.22x) with optical rack-focus",
+    "transition_type": "fade"
+  },
+  "stage_and_camera": {
+    "background_texture": "dark_void_35mm_grain_#090B10",
+    "palette": {
+      "bg": "#090B10",
+      "bg_secondary": "#121620",
+      "fg": "#F1F5F9",
+      "accent": "#F59E0B",
+      "accent_secondary": "#EF4444",
+      "surface": "#141824"
+    },
+    "camera_rig": "2.5d_parallax",
+    "negative_space_pct": 50
+  },
+  "asset_policy": {
+    "primary_asset_type": "archival_cutout",
+    "materiality_pass": "HERO_CUTOUT",
+    "primitive_ban_rule": "Foreground protagonist must be an alpha-extracted HERO_CUTOUT with monumental display typography tucked in depth behind it.",
+    "banned_primitives": [
+      "raw_svg_shapes",
+      "ui_components",
+      "rounded_cards",
+      "generic_emoji"
+    ]
+  },
+  "audio_grammar": {
+    "sfx_palette": "deep cinematic sub-drop, atmospheric air swell, dry 35mm camera shutter",
+    "music_rules": "emotive felt piano, warm analog pad swell, documentary tension underscore",
+    "banned_audio": [
+      "upbeat ukulele",
+      "cartoon pop",
+      "sci-fi UI blip"
+    ]
+  }
+}

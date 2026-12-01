@@ -1,0 +1,54 @@
+{
+  "style_id": "kurzgesagt_ecosystem",
+  "style_name": "Flat-Shaded Vector Ecosystem Machine",
+  "base_archetype": "A6",
+  "typography": {
+    "primary_font": "Plus Jakarta Sans",
+    "secondary_font": "Instrument Serif",
+    "pairings": "Plus Jakarta Sans, Instrument Serif",
+    "scale_ratio": 3.2,
+    "max_text_slots": 2,
+    "max_words_per_frame": 7,
+    "alignment": "center_monumental",
+    "casing": "Sentence case"
+  },
+  "motion_physics": {
+    "easing_curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "entry_duration_ms": 500,
+    "frame_step_fps": 30,
+    "ambient_drift": "Continuous lateral/isometric conveyor & fluid pipe flow across stage",
+    "transition_type": "seamless_pan"
+  },
+  "stage_and_camera": {
+    "background_texture": "solid_hex_cosmic_indigo_#0F172A",
+    "palette": {
+      "bg": "#0F172A",
+      "bg_secondary": "#1E293B",
+      "fg": "#F8FAFC",
+      "accent": "#FF6B6B",
+      "accent_secondary": "#10B981",
+      "surface": "#1E293B"
+    },
+    "camera_rig": "continuous_2d_pan",
+    "negative_space_pct": 45
+  },
+  "asset_policy": {
+    "primary_asset_type": "bespoke_icon",
+    "materiality_pass": "none",
+    "primitive_ban_rule": "Use verified vector icons, clean Bezier conduits, and geometric machine valves; never draw crude stick-figure SVG circles/rects.",
+    "banned_primitives": [
+      "raw_svg_shapes",
+      "stick_figures",
+      "stacked_vertical_cards",
+      "stock_photos"
+    ]
+  },
+  "audio_grammar": {
+    "sfx_palette": "warm mechanical valve click, pneumatic hiss, marimba-like melodic pop, soft fluid whoosh",
+    "music_rules": "warm arpeggiated analog synth marimba, optimistic rhythmic pulse, clean midrange",
+    "banned_audio": [
+      "harsh industrial screech",
+      "horror drone"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "speaker": "Michael Gordon",
+  "brand": "Cirrus Cloud Lab",
+  "dialect_baseline": "Trinidadian Standard English (TSE) — Warm, Grounded CTO Delivery",
+  "balance_rule": {
+    "target_authenticity_pct": 75,
+    "target_retention_nudge_pct": 25,
+    "philosophy": "Never clone rambling casual speech 1:1. Always nudge toward scroll-stopping 0:00-0:05 hooks, 2.5s-4.0s visual beat switches, and clear international comprehension — while phrasing every beat in the exact words Michael says effortlessly on Take 1 so motion plates and Whisper captions lock cleanly."
+  },
+  "cadence_profile": {
+    "target_clause_words": [7, 14],
+    "natural_openers": [
+      "Aight, so before I even...",
+      "Aight, look at...",
+      "Here is how I handle..."
+    ],
+    "natural_connectors": [
+      "so before I even",
+      "lock in",
+      "wire up",
+      "Simple as that."
+    ],
+    "light_tse_contractions": [
+      "Aight",
+      "Doh let",
+      "real strong"
+    ],
+    "avoid_stiff_phrases": [
+      "Never let heavy media slow down your first screen",
+      "lock down three infrastructure habits",
+      "a decade of hosting"
+    ]
+  },
+  "whisper_lexicon_terms": [
+    "Aight",
+    "doh",
+    "Antigravity",
+    "CompetitorLens",
+    "Cirrus Cloud Lab",
+    "Cloud Run",
+    "Firestore",
+    "Meridian",
+    "QuickBooks",
+    "jsPDF",
+    "responseSchema",
+    "urlContext",
+    "googleSearch",
+    "Lenscape",
+    "The Nook",
+    "Trinidad"
+  ],
+  "whisper_caption_corrections": [
+    { "heard": "anti-gravity", "preferred": "Antigravity" },
+    { "heard": "anti gravity", "preferred": "Antigravity" },
+    { "heard": "competitor lens", "preferred": "CompetitorLens" },
+    { "heard": "fire store", "preferred": "Firestore" },
+    { "heard": "cloud run", "preferred": "Cloud Run" },
+    { "heard": "dough let", "preferred": "Doh let" },
+    { "heard": "doe let", "preferred": "Doh let" },
+    { "heard": "aight", "preferred": "Aight" }
+  ],
+  "learned_swaps": [
+    {
+      "id": "cal-001",
+      "asset_id": "W1-RL-01",
+      "category": "HOOK_OPENER",
+      "scripted": "Before I write a single Gemini prompt on a new app, I lock down three infrastructure habits I learned from a decade of hosting.",
+      "spoken": "Aight, so before I even write a single prompt in Antigravity, I lock in three infrastructure habits I learned from a decade of web development.",
+      "note": "Michael naturally opens with 'Aight, so before I even...', prefers 'Antigravity' over generic 'Gemini prompt', says 'lock in' instead of 'lock down', and says 'web development' instead of 'hosting'.",
+      "retention_rule": "Keep the tight 0:00-0:06 curiosity tension ('before I even write a single prompt... 3 habits') with zero throat-clearing or slow intro.",
+      "created_at": "2026-11-22T20:08:00-04:00"
+    },
+    {
+      "id": "cal-002",
+      "asset_id": "W1-RL-01",
+      "category": "BEAT_DELIVERY",
+      "scripted": "Habit one: never let heavy media slow down your first screen.",
+      "spoken": "Habit one: doh let heavy media slow down your platform.",
+      "note": "Light TSE 'Doh let...' lands warmer and more authentic on camera than formal 'never let...'; 'platform' rolls off the tongue cleaner than 'first screen'.",
+      "retention_rule": "Pair 'platform' or 'heavy media' directly with a visual page-load cut (-80ms lead-in) so international viewers immediately get the point.",
+      "created_at": "2026-11-22T20:08:00-04:00"
+    }
+  ],
+  "transcript_diffs": []
+}

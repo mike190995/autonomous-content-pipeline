@@ -1,0 +1,55 @@
+{
+  "style_id": "paper_cutout_2_5d",
+  "style_name": "2.5D Paper Cutout",
+  "base_archetype": "A2",
+  "typography": {
+    "primary_font": "Instrument Serif",
+    "secondary_font": "Cabinet Grotesk",
+    "pairings": "Instrument Serif, Cabinet Grotesk",
+    "scale_ratio": 3.2,
+    "max_text_slots": 2,
+    "max_words_per_frame": 6,
+    "alignment": "asymmetric_left",
+    "casing": "UPPERCASE"
+  },
+  "motion_physics": {
+    "easing_curve": "stepped_12fps",
+    "entry_duration_ms": 420,
+    "frame_step_fps": 12,
+    "ambient_drift": "2.5D_parallax_slow",
+    "transition_type": "seamless_pan"
+  },
+  "stage_and_camera": {
+    "background_texture": "paper_grain_#EAE4D7",
+    "palette": {
+      "bg": "#EAE4D7",
+      "bg_secondary": "#DCD3C2",
+      "fg": "#18181B",
+      "accent": "#D9381E",
+      "accent_secondary": "#2563EB",
+      "surface": "#F4EFE6"
+    },
+    "camera_rig": "2.5d_parallax",
+    "negative_space_pct": 45
+  },
+  "asset_policy": {
+    "primary_asset_type": "archival_cutout",
+    "materiality_pass": "HERO_CUTOUT",
+    "primitive_ban_rule": "All focal subjects must run through CutoutPreprocessor (#F4EFE6 die-cut cardstock rim + contact shadow); never draw flat CSS cards or raw SVG stick figures.",
+    "banned_primitives": [
+      "raw_svg_shapes",
+      "rounded_cards",
+      "neon_gradients",
+      "generic_emoji"
+    ]
+  },
+  "audio_grammar": {
+    "sfx_palette": "tactile paper slide, scissors cutting thick cardstock, dry analog camera shutter, page turn",
+    "music_rules": "acoustic upright bass, soft brushed snare, minimal organic percussion, quantization swing",
+    "banned_audio": [
+      "digital swoosh",
+      "sci-fi UI blip",
+      "heavy synthwave"
+    ]
+  }
+}

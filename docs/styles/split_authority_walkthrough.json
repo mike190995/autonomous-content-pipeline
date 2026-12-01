@@ -1,0 +1,53 @@
+{
+  "style_id": "split_authority_walkthrough",
+  "style_name": "60/40 Split Authority Walkthrough",
+  "base_archetype": "A3",
+  "typography": {
+    "primary_font": "Plus Jakarta Sans",
+    "secondary_font": "JetBrains Mono",
+    "pairings": "Plus Jakarta Sans, JetBrains Mono",
+    "scale_ratio": 2.8,
+    "max_text_slots": 2,
+    "max_words_per_frame": 5,
+    "alignment": "center_monumental",
+    "casing": "UPPERCASE"
+  },
+  "motion_physics": {
+    "easing_curve": "cubic-bezier(0.23, 1, 0.32, 1)",
+    "entry_duration_ms": 300,
+    "frame_step_fps": 30,
+    "ambient_drift": "Top 60% pane cursor-follow pan; Bottom 40% speaker 1.0x/1.18x punch alternation",
+    "transition_type": "hard_cut"
+  },
+  "stage_and_camera": {
+    "background_texture": "split_60_40_studio_#0F1420",
+    "palette": {
+      "bg": "#0F1420",
+      "bg_secondary": "#1A2234",
+      "fg": "#FFFFFF",
+      "accent": "#FACC15",
+      "accent_secondary": "#38BDF8",
+      "surface": "#161F30"
+    },
+    "camera_rig": "continuous_2d_pan",
+    "negative_space_pct": 35
+  },
+  "asset_policy": {
+    "primary_asset_type": "ui_component",
+    "materiality_pass": "none",
+    "primitive_ban_rule": "Top pane shows live interactive workflow or terminal zoom; captions use borderless seam punch only.",
+    "banned_primitives": [
+      "opaque_subtitle_pill_box",
+      "raw_svg_shapes",
+      "telemetry_slashes"
+    ]
+  },
+  "audio_grammar": {
+    "sfx_palette": "mechanical keystroke click, clean cursor snap, soft aerodynamic whoosh",
+    "music_rules": "focused lo-fi beat, scooped 1kHz vocal pocket, -20dB sidechain ducking",
+    "banned_audio": [
+      "cinematic trailer horn",
+      "heavy distortion"
+    ]
+  }
+}

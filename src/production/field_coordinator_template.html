@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FIELD COORDINATOR // STUDIO PRODUCTION & TELEPROMPTER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-root: #07080B;
+    --bg-surface: #0D0F14;
+    --bg-card: #12151D;
+    --bg-elevated: #181C26;
+    --bg-glass: rgba(18, 21, 29, 0.78);
+    --border-subtle: rgba(255, 255, 255, 0.065);
+    --border-mid: rgba(255, 255, 255, 0.12);
+    --border-focus: rgba(255, 255, 255, 0.24);
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #56637A;
+    --accent-amber: #F59E0B;
+    --accent-amber-soft: rgba(245, 158, 11, 0.12);
+    --accent-amber-border: rgba(245, 158, 11, 0.35);
+    --accent-vermillion: #EF4444;
+    --accent-vermillion-soft: rgba(239, 68, 68, 0.12);
+    --accent-emerald: #10B981;
+    --accent-emerald-soft: rgba(16, 185, 129, 0.12);
+    --accent-emerald-border: rgba(16, 185, 129, 0.35);
+    --accent-sky: #38BDF8;
+    --accent-sky-soft: rgba(56, 189, 248, 0.12);
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+    --shadow-soft: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background-color: var(--bg-root);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-amber); }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.045), transparent 38%),
+      radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.035), transparent 38%),
+      var(--bg-root);
+  }
+
+  /* UNIFIED SINGLE-BAR STUDIO HEADER */
+  .top-header {
+    height: 60px;
+    padding: 0 20px;
+    background: rgba(13, 15, 20, 0.86);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+
+  .brand-cluster { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-mark {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(245,158,11,0.05));
+    border: 1px solid var(--accent-amber-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent-amber); font-family: var(--font-mono); font-weight: 700; font-size: 13px;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.14);
+    flex-shrink: 0;
+  }
+  .brand-titles { display: flex; flex-direction: column; min-width: 0; }
+  .brand-eyebrow {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase;
+  }
+  .brand-name {
+    font-family: var(--font-display); font-size: 14px; font-weight: 600;
+    color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* SEGMENTED PILL NAV */
+  .nav-tabs {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 4px; border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+  }
+  .nav-tab {
+    padding: 6px 13px;
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
+    color: var(--text-secondary); background: transparent;
+    border: none; border-radius: 8px;
+    cursor: pointer; display: flex; align-items: center; gap: 7px;
+    transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.04); }
+  .nav-tab.active {
+    color: #090A0F; background: var(--text-primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  .nav-tab .tab-badge {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    padding: 1px 6px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08); color: var(--text-secondary);
+  }
+  .nav-tab.active .tab-badge { background: rgba(9, 10, 15, 0.14); color: #090A0F; }
+
+  /* COMPACT TELEMETRY & CLOCK CLUSTER */
+  .header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .telemetry-strip {
+    display: flex; align-items: center; gap: 12px;
+    padding: 5px 12px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-subtle);
+  }
+  .t-metric { display: flex; align-items: baseline; gap: 5px; }
+  .t-label { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+  .t-val { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .t-val.amber { color: var(--accent-amber); }
+  .t-val.emerald { color: var(--accent-emerald); }
+  .t-divider { width: 1px; height: 14px; background: var(--border-subtle); }
+
+  .clock-widget {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 6px 4px 11px; border-radius: 10px;
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+  }
+  .clock-display {
+    font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+    color: var(--accent-amber); font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em; min-width: 70px;
+  }
+  .clock-display.running { color: var(--accent-emerald); }
+  .clock-display.warning { color: var(--accent-vermillion); }
+
+  /* BUTTON SYSTEM */
+  .btn {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+    padding: 6px 12px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border-mid);
+    background: rgba(255, 255, 255, 0.04); color: var(--text-primary);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.16s ease; white-space: nowrap; user-select: none;
+  }
+  .btn:hover { background: rgba(255, 255, 255, 0.09); border-color: var(--border-focus); }
+  .btn:active { transform: translateY(1px); }
+  .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+  .btn-amber {
+    background: var(--accent-amber); color: #090A0F;
+    border-color: var(--accent-amber); font-weight: 700;
+  }
+  .btn-amber:hover { background: #FBBF24; border-color: #FBBF24; color: #090A0F; }
+  .btn-emerald {
+    background: var(--accent-emerald-soft); color: var(--accent-emerald);
+    border-color: var(--accent-emerald-border);
+  }
+  .btn-emerald.active, .btn-emerald:hover {
+    background: var(--accent-emerald); color: #06130E; border-color: var(--accent-emerald);
+  }
+  .btn-danger {
+    background: var(--accent-vermillion-soft); color: #FCA5A5;
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+  .btn-danger:hover { background: var(--accent-vermillion); color: #FFF; }
+  .btn-sky {
+    background: var(--accent-sky-soft); color: var(--accent-sky);
+    border-color: rgba(56, 189, 248, 0.35);
+  }
+  .btn-sky.active { background: var(--accent-sky); color: #06121C; }
+
+  /* MAIN VIEWPORT */
+  .main-viewport {
+    flex: 1; min-height: 0;
+    display: flex; overflow: hidden; position: relative;
+  }
+  .view-panel {
+    display: none; width: 100%; height: 100%; min-height: 0; overflow: hidden;
+  }
+  .view-panel.active { display: flex; }
+
+  /* ==========================================================================
+     VIEW 1: STUDIO & TELEPROMPTER (COLLAPSIBLE SIDEBAR + 3-MODE STAGE)
+     ========================================================================== */
+  .prompter-layout {
+    display: flex; width: 100%; height: 100%; min-height: 0; overflow: hidden;
+  }
+  .script-sidebar {
+    width: 300px; flex-shrink: 0; height: 100%; min-height: 0;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border-subtle);
+    display: flex; flex-direction: column;
+    transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+    overflow: hidden;
+  }
+  .prompter-layout.sidebar-collapsed .script-sidebar {
+    width: 0; border-right: none; opacity: 0; pointer-events: none;
+  }
+  .sidebar-header {
+    padding: 14px 16px; border-bottom: 1px solid var(--border-subtle);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex-shrink: 0;
+  }
+  .sidebar-title {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary);
+  }
+  .script-list {
+    flex: 1; min-height: 0; overflow-y: auto;
+    padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .batch-divider {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 10px 8px 4px 8px;
+  }
+  .script-card-item {
+    padding: 11px 13px; border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .script-card-item:hover {
+    background: rgba(255, 255, 255, 0.045); border-color: var(--border-mid);
+  }
+  .script-card-item.active {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.13), rgba(245, 158, 11, 0.03));
+    border-color: var(--accent-amber-border);
+    box-shadow: inset 2px 0 0 var(--accent-amber);
+  }
+  .script-card-item.completed { border-color: rgba(16, 185, 129, 0.28); }
+  .script-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .script-vid-badge {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    color: var(--accent-amber); letter-spacing: 0.04em;
+  }
+  .script-card-item.completed .script-vid-badge { color: var(--accent-emerald); }
+  .script-status-dot {
+    font-family: var(--font-mono); font-size: 10px; color: var(--text-muted);
+  }
+  .script-card-title { font-weight: 600; font-size: 13px; color: var(--text-primary); line-height: 1.3; }
+  .script-card-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted);
+  }
+
+  /* STUDIO CENTER STAGE */
+  .prompter-stage {
+    flex: 1; min-width: 0; min-height: 0; height: 100%;
+    display: flex; flex-direction: column;
+    background: var(--bg-root); overflow: hidden;
+  }
+
+  /* SLEEK COMPACT CONTEXT BAR */
+  .studio-topbar {
+    padding: 12px 22px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .studio-title-group { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+  .studio-reel-info { min-width: 0; flex: 1; }
+  .studio-eyebrow-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: 11px; color: var(--accent-amber);
+    margin-bottom: 2px;
+  }
+  .studio-headline {
+    font-family: var(--font-display); font-size: 18px; font-weight: 700;
+    color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .studio-meta-pills {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px;
+  }
+  .meta-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle);
+    font-size: 11.5px; color: var(--text-secondary);
+  }
+  .meta-chip strong { color: var(--text-primary); font-weight: 600; }
+  .meta-chip.prop-chip {
+    background: var(--accent-amber-soft); border-color: rgba(245, 158, 11, 0.25); color: #FDE68A;
+  }
+
+  /* 3-WAY MODE SWITCHER (Teleprompter | 3-Strike Coach | Script Shotlist) */
+  .studio-mode-Right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .mode-segmented {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: var(--bg-card); padding: 4px; border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+  }
+  .mode-btn {
+    padding: 6px 12px; border-radius: 7px; border: none;
+    background: transparent; color: var(--text-secondary);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.16s ease;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .mode-btn:hover { color: var(--text-primary); }
+  .mode-btn.active {
+    background: var(--bg-elevated); color: var(--text-primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    border: 1px solid var(--border-mid);
+  }
+
+  /* FLOATING TELEPROMPTER CONTROL DOCK */
+  .prompter-toolbar {
+    padding: 9px 22px;
+    background: rgba(18, 21, 29, 0.72);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .toolbar-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .control-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 10px; border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary);
+  }
+  .control-pill input[type="range"] {
+    accent-color: var(--accent-amber); width: 78px; cursor: pointer;
+  }
+  .kbd-hint {
+    font-family: var(--font-mono); font-size: 10px; color: var(--text-muted);
+    padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,0.06);
+  }
+
+  /* STUDIO SUB-PANELS */
+  .studio-subview {
+    display: none; flex: 1; min-height: 0; width: 100%; overflow: hidden;
+  }
+  .studio-subview.active {
+    display: flex; flex-direction: column;
+  }
+
+  /* SUBVIEW 1: PURE OLED TELEPROMPTER STAGE */
+  .teleprompter-container {
+    position: relative;
+    flex: 1;
+    min-height: 0; /* CRITICAL FIX: allows flex child to scroll properly */
+    width: 100%;
+    background: #040507;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  /* Soft cinematic top & bottom gradient masks */
+  .teleprompter-container::before,
+  .teleprompter-container::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 64px;
+    pointer-events: none; z-index: 6;
+  }
+  .teleprompter-container::before {
+    top: 0; background: linear-gradient(to bottom, #040507 10%, rgba(4,5,7,0));
+  }
+  .teleprompter-container::after {
+    bottom: 0; background: linear-gradient(to top, #040507 10%, rgba(4,5,7,0));
+  }
+
+  /* Subtle progress bar along top of teleprompter */
+  .prompter-progress-track {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: rgba(255, 255, 255, 0.05); z-index: 10;
+  }
+  .prompter-progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent-amber), var(--accent-emerald));
+    transition: width 0.08s linear;
+  }
+
+  /* Subtle Eye-Line Reading Band */
+  .eyeline-guide {
+    position: absolute; top: 34%; left: 0; right: 0; height: 96px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.06) 0%, rgba(245, 158, 11, 0.025) 50%, rgba(245, 158, 11, 0.06) 100%);
+    border-top: 1px solid rgba(245, 158, 11, 0.22);
+    border-bottom: 1px solid rgba(245, 158, 11, 0.22);
+    pointer-events: none; z-index: 4;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 18px;
+  }
+  .eyeline-marker {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    letter-spacing: 0.12em; color: rgba(245, 158, 11, 0.75);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* Scrollable Teleprompter Viewport */
+  .teleprompter-scroll {
+    flex: 1;
+    min-height: 0; /* CRITICAL FIX for flexbox scrolling */
+    height: 100%;
+    overflow-y: auto;
+    padding: 150px 10% 340px 10%;
+    position: relative;
+    z-index: 5;
+  }
+  .teleprompter-scroll.mirrored { transform: scaleX(-1); }
+
+  .prompter-beat {
+    max-width: 880px;
+    margin: 0 auto 34px auto;
+    padding: 18px 24px;
+    border-radius: var(--radius-lg);
+    border-left: 3px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.015);
+    transition: opacity 0.22s ease, transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    cursor: pointer;
+  }
+  .prompter-beat:hover { background: rgba(255, 255, 255, 0.03); }
+  .prompter-beat.active-beat {
+    border-left-color: var(--accent-amber);
+    background: rgba(245, 158, 11, 0.055);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+  .prompter-beat.past-beat { opacity: 0.42; }
+  .prompter-beat-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .prompter-time {
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+    color: var(--accent-amber); letter-spacing: 0.04em;
+  }
+  .prompter-cue {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+    color: var(--accent-sky);
+    background: rgba(56, 189, 248, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    padding: 2px 10px; border-radius: 999px;
+  }
+  .prompter-dialogue {
+    font-family: var(--font-sans);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.36;
+    color: #FFFFFF;
+    letter-spacing: -0.015em;
+  }
+  .prompter-dialogue .emphasis-word {
+    color: #FDE047;
+    text-decoration: underline;
+    text-decoration-color: rgba(253, 224, 71, 0.45);
+    text-underline-offset: 6px;
+  }
+  .delivery-cue-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.42em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    margin: 0 5px;
+    border-radius: 999px;
+    vertical-align: middle;
+    line-height: 1.2;
+    text-decoration: none !important;
+    white-space: nowrap;
+    user-select: none;
+    transform: translateY(-2px);
+  }
+  .delivery-cue-pill.cue-emphasize {
+    background: rgba(245, 158, 11, 0.16);
+    color: #FBBF24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+  .delivery-cue-pill.cue-short-pause {
+    background: rgba(56, 189, 248, 0.14);
+    color: #7DD3FC;
+    border: 1px solid rgba(56, 189, 248, 0.38);
+  }
+  .delivery-cue-pill.cue-pause {
+    background: rgba(16, 185, 129, 0.15);
+    color: #6EE7B7;
+    border: 1px solid rgba(16, 185, 129, 0.42);
+  }
+  .delivery-cue-pill.cue-flow {
+    background: rgba(168, 85, 247, 0.16);
+    color: #D8B4FE;
+    border: 1px solid rgba(168, 85, 247, 0.42);
+  }
+  .delivery-cue-pill.cue-whisper {
+    background: rgba(244, 63, 94, 0.16);
+    color: #FDA4AF;
+    border: 1px solid rgba(244, 63, 94, 0.42);
+  }
+  .teleprompter-scroll.hide-delivery-cues .delivery-cue-pill {
+    display: none;
+  }
+  .faceless-audio-banner {
+    max-width: 880px;
+    margin: 0 auto 24px auto;
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .prompter-broll-note {
+    font-family: var(--font-sans); font-size: 18px; font-weight: 500;
+    color: var(--text-secondary); font-style: italic;
+  }
+
+  /* SLATE / ROOM TONE / HOLD OVERLAY MODAL */
+  .prompter-overlay-banner {
+    position: absolute; inset: 0;
+    background: rgba(7, 8, 11, 0.92);
+    backdrop-filter: blur(12px);
+    z-index: 25;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 32px;
+  }
+  .prompter-overlay-banner.active { display: flex; }
+  .overlay-big-num {
+    font-family: var(--font-mono); font-size: 88px; font-weight: 800;
+    color: var(--accent-amber); line-height: 1; margin-bottom: 14px;
+  }
+  .overlay-sub {
+    font-family: var(--font-display); font-size: 20px; font-weight: 600;
+    color: var(--text-primary); max-width: 540px;
+  }
+
+  /* SUBVIEW 2: 3-STRIKE INTERVIEW COACH & SOUNDBITES */
+  .coach-workspace {
+    flex: 1; min-height: 0; overflow-y: auto;
+    padding: 24px 28px; display: flex; flex-direction: column; gap: 20px;
+    max-width: 1160px; width: 100%; margin: 0 auto;
+  }
+  .strike-banner-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 18px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .strike-pills { display: flex; align-items: center; gap: 8px; }
+  .strike-pill {
+    padding: 7px 14px; border-radius: var(--radius-sm);
+    font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle);
+    color: var(--text-secondary); cursor: pointer; transition: all 0.15s;
+  }
+  .strike-pill.active-1 { background: var(--accent-emerald-soft); border-color: var(--accent-emerald-border); color: var(--accent-emerald); }
+  .strike-pill.active-2 { background: var(--accent-amber-soft); border-color: var(--accent-amber-border); color: var(--accent-amber); }
+  .strike-pill.active-3 { background: var(--accent-vermillion); border-color: var(--accent-vermillion); color: #FFF; }
+
+  .coach-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px;
+  }
+  @media (max-width: 960px) { .coach-grid { grid-template-columns: 1fr; } }
+  .coach-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .coach-card-title {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-amber);
+  }
+  .interview-q-card {
+    padding: 16px 18px; border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.025);
+    border-left: 3px solid var(--accent-amber);
+  }
+  .interview-q-num {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+    color: var(--accent-amber); margin-bottom: 4px; text-transform: uppercase;
+  }
+  .interview-q-text {
+    font-family: var(--font-display); font-size: 17px; font-weight: 600;
+    color: var(--text-primary); line-height: 1.4;
+  }
+  .soundbite-list { display: flex; flex-direction: column; gap: 10px; }
+  .soundbite-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.025); border: 1px solid var(--border-subtle);
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .soundbite-item:hover { border-color: var(--border-mid); }
+  .soundbite-item.checked {
+    background: var(--accent-emerald-soft); border-color: var(--accent-emerald-border);
+  }
+  .soundbite-item input { margin-top: 3px; accent-color: var(--accent-emerald); transform: scale(1.15); }
+
+  /* SUBVIEW 3: SCRIPT SHOTLIST & TAKES */
+  .script-shots-workspace {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px;
+  }
+
+  /* ==========================================================================
+     FULLSCREEN TELEPROMPTER MODE
+     ========================================================================== */
+  body.fullscreen-prompter .top-header,
+  body.fullscreen-prompter .script-sidebar,
+  body.fullscreen-prompter .studio-topbar {
+    display: none !important;
+  }
+  body.fullscreen-prompter .studio-subview { display: none !important; }
+  body.fullscreen-prompter #studio-sub-prompter { display: flex !important; }
+
+  /* ==========================================================================
+     SHARED WORKSPACE & DATA TABLES (VIEWS 2–6)
+     ========================================================================== */
+  .workspace-scroll {
+    flex: 1; min-height: 0; width: 100%; overflow-y: auto;
+    padding: 24px 32px 60px 32px;
+  }
+  .workspace-inner { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+  .section-header-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle);
+  }
+  .section-title-group { display: flex; flex-direction: column; gap: 3px; }
+  .section-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text-primary); }
+  .section-subtitle { font-size: 13px; color: var(--text-secondary); }
+
+  .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .filter-pill {
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--border-subtle); background: var(--bg-card);
+    color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease;
+  }
+  .filter-pill:hover { color: var(--text-primary); border-color: var(--border-mid); }
+  .filter-pill.active {
+    background: var(--text-primary); color: #090A0F; border-color: var(--text-primary);
+  }
+
+  .search-input {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    color: var(--text-primary); font-family: var(--font-sans); font-size: 13px;
+    padding: 7px 13px; border-radius: 999px; min-width: 240px; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent-amber); }
+
+  /* CLEAN TABLE CARDS */
+  .table-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); overflow: hidden;
+  }
+  .shot-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .shot-table th {
+    text-align: left; padding: 11px 14px;
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-muted); background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .shot-table td {
+    padding: 12px 14px; border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+  }
+  .shot-table tr:last-child td { border-bottom: none; }
+  .shot-table tr:hover td { background: rgba(255, 255, 255, 0.02); }
+  .shot-table tr.captured-row td { background: rgba(16, 185, 129, 0.05); }
+
+  .cat-tag {
+    display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .cat-tag.aroll { background: var(--accent-amber-soft); color: var(--accent-amber); }
+  .cat-tag.broll-onset { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+  .cat-tag.broll-screen { background: var(--accent-sky-soft); color: var(--accent-sky); }
+  .cat-tag.mograph { background: rgba(168, 85, 247, 0.14); color: #C084FC; }
+
+  .take-btn-group { display: inline-flex; gap: 4px; }
+  .take-btn {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+    padding: 3px 8px; border-radius: 6px;
+    border: 1px solid var(--border-subtle); background: rgba(255,255,255,0.03);
+    color: var(--text-secondary); cursor: pointer;
+  }
+  .take-btn.selected {
+    background: var(--accent-amber); color: #090A0F; border-color: var(--accent-amber);
+  }
+  .note-input {
+    width: 100%; min-width: 120px; background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-subtle); color: var(--text-primary);
+    font-family: var(--font-mono); font-size: 11px; padding: 5px 8px; border-radius: 6px;
+  }
+  .note-input:focus { border-color: var(--accent-amber); outline: none; }
+
+  /* CARDS & CHECKLISTS FOR VIEWS 3-6 */
+  .cards-grid-2 {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 16px;
+  }
+  .prop-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 18px 20px;
+    display: flex; align-items: flex-start; gap: 14px;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .prop-card:hover { border-color: var(--border-mid); background: var(--bg-elevated); }
+  .prop-card.checked {
+    border-color: var(--accent-emerald-border); background: rgba(16, 185, 129, 0.05);
+  }
+  .prop-check-box {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 1.5px solid var(--border-mid); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px; font-size: 13px; color: transparent;
+  }
+  .prop-card.checked .prop-check-box {
+    background: var(--accent-emerald); border-color: var(--accent-emerald); color: #06130E; font-weight: 800;
+  }
+  .prop-body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+  .prop-vid-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #FFFFFF; letter-spacing: 0.04em; }
+  .prop-name { font-family: var(--font-display); font-size: 15.5px; font-weight: 700; color: var(--accent-amber); line-height: 1.35; }
+  .prop-detail { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
+
+  /* TIMELINE BLOCKS */
+  .timeline-stack { display: flex; flex-direction: column; gap: 12px; }
+  .timeline-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 18px 22px;
+    display: grid; grid-template-columns: 190px 1fr 220px; gap: 20px; align-items: center;
+  }
+  @media (max-width: 980px) { .timeline-card { grid-template-columns: 1fr; } }
+  .timeline-card.active-block {
+    border-color: var(--accent-amber-border);
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.07), var(--bg-card));
+  }
+  .timeline-time { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--accent-amber); }
+  .timeline-dur { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .timeline-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+  .timeline-desc { font-size: 13px; color: var(--text-secondary); }
+
+  /* RETRO FORM */
+  .retro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 980px) { .retro-grid { grid-template-columns: 1fr; } }
+  .form-card {
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; }
+  .form-textarea, .form-input {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    color: var(--text-primary); font-family: var(--font-sans); font-size: 13px;
+    padding: 10px 12px; border-radius: var(--radius-sm); resize: vertical;
+  }
+  .form-textarea:focus, .form-input:focus { border-color: var(--accent-amber); outline: none; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- UNIFIED SINGLE-BAR STUDIO HEADER -->
+  <header class="top-header">
+    <div class="brand-cluster">
+      <div class="brand-mark">FC</div>
+      <div class="brand-titles">
+        <span class="brand-eyebrow">Field Coordinator Studio</span>
+        <span class="brand-name" id="hdr-campaign-name">Organic Launch Campaign</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="view-prompter" onclick="switchView('view-prompter')">
+        <span>Studio &amp; Prompter</span>
+        <span class="tab-badge" id="badge-prompter-progress">0/9</span>
+      </button>
+      <button class="nav-tab" data-view="view-shotlist" onclick="switchView('view-shotlist')">
+        <span>Shotlist</span>
+        <span class="tab-badge" id="badge-shotlist-progress">0/30</span>
+      </button>
+      <button class="nav-tab" data-view="view-props" onclick="switchView('view-props')">
+        <span>Props &amp; QA</span>
+        <span class="tab-badge" id="badge-props-progress">0/19</span>
+      </button>
+      <button class="nav-tab" data-view="view-schedule" onclick="switchView('view-schedule')">
+        <span>2-Hr Schedule</span>
+      </button>
+      <button class="nav-tab" data-view="view-vobooth" onclick="switchView('view-vobooth')">
+        <span>VO Booth</span>
+        <span class="tab-badge" id="badge-vo-progress">0/5</span>
+      </button>
+      <button class="nav-tab" data-view="view-retro" onclick="switchView('view-retro')">
+        <span>Retro &amp; Export</span>
+      </button>
+    </nav>
+
+    <div class="header-right">
+      <div class="telemetry-strip">
+        <div class="t-metric">
+          <span class="t-label">On-Set</span>
+          <span class="t-val amber" id="stat-onset-shots">0/30</span>
+        </div>
+        <div class="t-divider"></div>
+        <div class="t-metric">
+          <span class="t-label">A-Roll</span>
+          <span class="t-val emerald" id="stat-aroll-reels">0/9</span>
+        </div>
+        <div class="t-divider"></div>
+        <div class="t-metric" style="display:none;">
+          <span id="stat-props-staged">0/9</span>
+          <span id="stat-preflight-done">0/10</span>
+        </div>
+        <div class="t-metric">
+          <span class="t-label" id="stat-active-block">BLK 1</span>
+        </div>
+      </div>
+
+      <div class="clock-widget">
+        <div class="clock-display" id="shoot-clock-display">02:00:00</div>
+        <button class="btn btn-xs btn-amber" id="btn-clock-toggle" onclick="toggleShootClock()">Start</button>
+        <button class="btn btn-xs" onclick="resetShootClock()" title="Reset 2-Hour Shoot Timer">↺</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN VIEWPORT -->
+  <main class="main-viewport">
+    <!-- ====================================================================
+         VIEW 1: STUDIO & TELEPROMPTER (UNCLUTTERED 3-MODE STAGE)
+         ==================================================================== -->
+    <section class="view-panel active" id="view-prompter">
+      <div class="prompter-layout" id="prompter-layout-root">
+        <!-- Collapsible Left Script Rail -->
+        <aside class="script-sidebar" id="script-sidebar">
+          <div class="sidebar-header">
+            <span class="sidebar-title">On-Set Reels (Batched)</span>
+            <span class="tab-badge" style="font-family:var(--font-mono);font-size:10px;color:var(--accent-amber);">9 Live</span>
+          </div>
+          <div class="script-list" id="prompter-script-list"></div>
+        </aside>
+
+        <!-- Center Studio Stage -->
+        <div class="prompter-stage">
+          <!-- Compact Studio Context Bar -->
+          <div class="studio-topbar">
+            <div class="studio-title-group">
+              <button class="btn btn-xs" onclick="toggleScriptSidebar()" title="Collapse / Expand Script Rail">☰ Scripts</button>
+              <div class="studio-reel-info">
+                <div class="studio-eyebrow-row">
+                  <span id="active-script-batch">BATCH A · DESK SETUP</span>
+                  <span>•</span>
+                  <span id="active-script-archetype">Talking Head + B-Roll</span>
+                  <span>•</span>
+                  <span id="active-script-pace">145 WPM · 42s</span>
+                </div>
+                <h1 class="studio-headline" id="active-script-title">Select a script...</h1>
+                <div class="studio-meta-pills">
+                  <span class="meta-chip"><strong>Wardrobe:</strong> <span id="spec-wardrobe">--</span></span>
+                  <span class="meta-chip prop-chip"><strong>Prop:</strong> <span id="spec-prop">--</span></span>
+                  <span class="meta-chip"><strong>Hook:</strong> <span id="spec-visual-hook">--</span></span>
+                  <span id="spec-lighting" style="display:none;"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-mode-Right">
+              <!-- 3-Way Studio Mode Switcher -->
+              <div class="mode-segmented" role="tablist">
+                <button class="mode-btn active" id="mode-btn-prompter" onclick="switchStudioMode('prompter')">
+                  Teleprompter
+                </button>
+                <button class="mode-btn" id="mode-btn-coach" onclick="switchStudioMode('coach')">
+                  3-Strike Coach
+                </button>
+                <button class="mode-btn" id="mode-btn-shots" onclick="switchStudioMode('shots')">
+                  Script Shots (<span id="script-shots-count-pill">0/0</span>)
+                </button>
+              </div>
+
+              <button class="btn btn-emerald" id="btn-mark-reel-complete" onclick="toggleActiveReelCompleted()">
+                ✓ Complete
+              </button>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 1: PURE TELEPROMPTER STAGE -->
+          <div class="studio-subview active" id="studio-sub-prompter">
+            <div class="prompter-toolbar">
+              <div class="toolbar-cluster">
+                <button class="btn btn-amber" id="btn-scroll-play" onclick="togglePrompterScroll()">
+                  ▶ Play Scroll <span class="kbd-hint" style="color:#090A0F;background:rgba(0,0,0,0.18);">SPACE</span>
+                </button>
+                <button class="btn" onclick="resetPrompterScroll()" title="Reset to Top (R)">↺ Top</button>
+
+                <div class="control-pill" title="Up/Down Arrow Keys adjust speed">
+                  <span>Speed</span>
+                  <input type="range" id="prompter-speed" min="0.4" max="3.5" step="0.1" value="1.2" oninput="updatePrompterSpeed(this.value)" />
+                  <strong id="prompter-speed-val" style="color:var(--accent-amber);min-width:34px;">1.2x</strong>
+                </div>
+
+                <div class="control-pill">
+                  <span>Size</span>
+                  <input type="range" id="prompter-fontsize" min="24" max="62" step="2" value="36" oninput="updatePrompterFontSize(this.value)" />
+                  <strong id="prompter-fontsize-val" style="min-width:34px;">36px</strong>
+                </div>
+              </div>
+
+              <div class="toolbar-cluster">
+                <button class="btn btn-xs" id="btn-cue-toggle" onclick="toggleDirectorCues()">Cues: ON</button>
+                <button class="btn btn-xs" id="btn-mirror-toggle" onclick="toggleMirrorMode()" title="Beam-Splitter Mirror (M)">⇄ Mirror</button>
+                <button class="btn btn-xs btn-sky" onclick="triggerSlateCountdown()">🎬 3-2-1 Slate</button>
+                <button class="btn btn-xs" onclick="triggerRoomToneTimer()">🎙 5s Room Tone</button>
+                <button class="btn btn-xs" onclick="triggerHoldTimer()">⏱ 1s End Hold</button>
+                <button class="btn btn-xs" id="btn-fullscreen-toggle" onclick="toggleFullscreenPrompter()" title="Fullscreen Prompter (F)">⛶ Fullscreen</button>
+              </div>
+            </div>
+
+            <div class="teleprompter-container" id="teleprompter-container">
+              <div class="prompter-progress-track">
+                <div class="prompter-progress-fill" id="prompter-progress-fill"></div>
+              </div>
+
+              <div class="eyeline-guide">
+                <span class="eyeline-marker">▶ EYE-LINE FOCUS ZONE</span>
+                <span class="eyeline-marker" id="prompter-remaining-time">READY</span>
+              </div>
+
+              <div class="teleprompter-scroll" id="teleprompter-scroll"></div>
+
+              <!-- Slate / Room Tone / End Hold Modal Overlay -->
+              <div class="prompter-overlay-banner" id="prompter-overlay-banner">
+                <div class="overlay-big-num" id="overlay-big-num">3</div>
+                <div class="overlay-sub" id="overlay-sub">ROLLING CAMERA &amp; DJI MIC MINI...</div>
+                <button class="btn" style="margin-top:20px;" onclick="closePrompterOverlay()">Dismiss</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 2: 3-STRIKE INTERVIEW COACH & SOUNDBITES -->
+          <div class="studio-subview" id="studio-sub-coach">
+            <div class="coach-workspace">
+              <div class="strike-banner-card">
+                <div>
+                  <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent-amber);text-transform:uppercase;">3-Strike Teleprompter Rule</div>
+                  <div style="font-size:14px;color:var(--text-secondary);margin-top:2px;">
+                    If the talent stumbles 3 times on the teleprompter, switch immediately to these 3 conversational questions.
+                  </div>
+                </div>
+                <div class="strike-pills">
+                  <button class="strike-pill" id="strike-btn-1" onclick="setStrikeCount(1)">Strike 1</button>
+                  <button class="strike-pill" id="strike-btn-2" onclick="setStrikeCount(2)">Strike 2</button>
+                  <button class="strike-pill" id="strike-btn-3" onclick="setStrikeCount(3)">Strike 3 · Pivot to Interview</button>
+                </div>
+              </div>
+
+              <div class="coach-grid">
+                <div class="coach-card">
+                  <div class="coach-card-title">Director's Conversational Prompts (Ask Off-Camera)</div>
+                  <div id="interview-questions-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+                </div>
+
+                <div class="coach-card">
+                  <div class="coach-card-title">Mandatory Soundbite Check-Off (Verify Before Moving On)</div>
+                  <div class="soundbite-list" id="soundbite-checklist"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-MODE 3: SCRIPT SHOTLIST & TAKES -->
+          <div class="studio-subview" id="studio-sub-shots">
+            <div class="script-shots-workspace">
+              <div class="table-card">
+                <table class="shot-table">
+                  <thead>
+                    <tr>
+                      <th style="width:48px;">Done</th>
+                      <th style="width:90px;">Shot</th>
+                      <th style="width:95px;">Time</th>
+                      <th style="width:130px;">Category</th>
+                      <th>Visual Direction &amp; Action</th>
+                      <th>Spoken Audio / Cue</th>
+                      <th style="width:125px;">Best Take</th>
+                      <th style="width:150px;">Clip / Note</th>
+                    </tr>
+                  </thead>
+                  <tbody id="active-script-shots-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: MASTER SHOTLIST & TRIAGE MATRIX
+         ==================================================================== -->
+    <section class="view-panel" id="view-shotlist">
+      <div class="workspace-scroll">
+        <div class="workspace-inner">
+          <div class="section-header-bar">
+            <div class="section-title-group">
+              <h2 class="section-title">Master Shotlist &amp; Triage Matrix</h2>
+              <p class="section-subtitle" id="shotlist-subtitle-summary">Complete continuous spoken script flow (0:00–Outro) paired with on-set B-roll, screen-cap, and mograph overlay triage.</p>
+            </div>
+
+            <div class="filter-pills">
+              <button class="filter-pill active" id="filter-btn-onset" data-filter="ALL_ONSET" onclick="setShotFilter('ALL_ONSET', this)">On-Set Script &amp; B-Roll</button>
+              <button class="filter-pill" id="filter-btn-aroll" data-filter="A_ROLL" onclick="setShotFilter('A_ROLL', this)">Pure Camera A-Roll</button>
+              <button class="filter-pill" id="filter-btn-broll-onset" data-filter="B_ROLL_ONSET" onclick="setShotFilter('B_ROLL_ONSET', this)">On-Set B-Roll Inserts</button>
+              <button class="filter-pill" id="filter-btn-broll-screen" data-filter="B_ROLL_SCREEN" onclick="setShotFilter('B_ROLL_SCREEN', this)">Desk Screen-Cap</button>
+              <button class="filter-pill" id="filter-btn-mograph" data-filter="MOGRAPH" onclick="setShotFilter('MOGRAPH', this)">Stock / Archive Plates</button>
+              <button class="filter-pill" id="filter-btn-all" data-filter="ALL" onclick="setShotFilter('ALL', this)">All Script Beats</button>
+              <input type="text" class="search-input" id="shot-search-input" placeholder="Search lens, props, cue lines..." oninput="renderMasterShotlist()" />
+            </div>
+          </div>
+
+          <div class="table-card">
+            <table class="shot-table">
+              <thead>
+                <tr>
+                  <th style="width:48px;">Done</th>
+                  <th style="width:76px;">Reel</th>
+                  <th style="width:92px;">Shot ID</th>
+                  <th style="width:92px;">Time</th>
+                  <th style="width:155px;">Triage</th>
+                  <th style="width:98px;">Batch</th>
+                  <th>Framing, Lens &amp; Action Direction</th>
+                  <th>Spoken Script / Audio Cue</th>
+                  <th style="width:125px;">Circle Take</th>
+                  <th style="width:150px;">File / Note</th>
+                </tr>
+              </thead>
+              <tbody id="master-shotlist-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: PROPS STAGING & PRE-FLIGHT TECHNICAL QA
+         ==================================================================== -->
+    <section class="view-panel" id="view-props">
+      <div class="workspace-scroll">
+        <div class="workspace-inner">
+          <div class="section-header-bar">
+            <div class="section-title-group">
+              <h2 class="section-title">Physical Props Staging &amp; Pre-Flight Technical QA</h2>
+              <p class="section-subtitle">Stage all physical props during Block 0 (00:00–00:15) and verify pipeline camera/audio rules before rolling.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button class="btn" id="btn-props-undo" onclick="undoPropsAndPreflight()" disabled title="Undo last check/uncheck (Ctrl+Z)">↶ Undo</button>
+              <button class="btn" id="btn-props-redo" onclick="redoPropsAndPreflight()" disabled title="Redo last check/uncheck (Ctrl+Y)">↷ Redo</button>
+              <button class="btn btn-danger" onclick="uncheckAllPropsAndPreflight()" title="Clear all Props &amp; QA checkboxes">✕ Uncheck All</button>
+              <button class="btn btn-emerald" onclick="checkAllPropsAndPreflight()">✓ Check All Pre-Flight &amp; Props</button>
+            </div>
+          </div>
+
+          <h3 style="font-family:var(--font-mono);font-size:12px;color:#FFFFFF;text-transform:uppercase;letter-spacing:0.08em;">
+            1. Physical Props &amp; Visual Anchors (<span id="props-count-label">12</span> Live Reels)
+          </h3>
+          <div class="cards-grid-2" id="props-cards-grid"></div>
+
+          <h3 style="font-family:var(--font-mono);font-size:12px;color:#FFFFFF;text-transform:uppercase;letter-spacing:0.08em;margin-top:12px;">
+            2. Mandatory Pre-Flight Technical QA Checklist (Audio, Framing &amp; Lighting)
+          </h3>
+          <div class="cards-grid-2" id="preflight-cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: 2-HOUR TIME-BOXED SHOOT SCHEDULE
+         ==================================================================== -->
+    <section class="view-panel" id="view-schedule">
+      <div class="workspace-scroll">
+        <div class="workspace-inner">
+          <div class="section-header-bar">
+            <div class="section-title-group">
+              <h2 class="section-title">Time-Boxed 2-Hour (120-Min) Shoot Schedule</h2>
+              <p class="section-subtitle">Batched by lighting, camera framing, and wardrobe to eliminate mid-shoot resets.</p>
+            </div>
+          </div>
+          <div class="timeline-stack" id="schedule-timeline-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: FACELESS VO BOOTH & CLEARERVOICE-STUDIO TRACKER
+         ==================================================================== -->
+    <section class="view-panel" id="view-vobooth">
+      <div class="workspace-scroll">
+        <div class="workspace-inner">
+          <div class="section-header-bar">
+            <div class="section-title-group">
+              <h2 class="section-title">Faceless Mograph Voiceover Booth (5 Reels + 6 Carousels)</h2>
+              <p class="section-subtitle">Record off-camera or in Block 6 using DJI Mic Mini at 45° off-axis, then run the 5-stage ClearerVoice-Studio chain.</p>
+            </div>
+          </div>
+          <div class="timeline-stack" id="vobooth-cards-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 6: POST-SHOOT RETROSPECTIVE & EXPORT
+         ==================================================================== -->
+    <section class="view-panel" id="view-retro">
+      <div class="workspace-scroll">
+        <div class="workspace-inner">
+          <div class="section-header-bar">
+            <div class="section-title-group">
+              <h2 class="section-title">Post-Shoot Retrospective &amp; Tracker Export</h2>
+              <p class="section-subtitle">Export your completed shot checklist or log lessons learned directly into the Field Coordinator knowledge base.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-amber" onclick="exportShotChecklistCSV()">⬇ Export Shot Tracker (.CSV)</button>
+              <button class="btn" onclick="exportShootStateJSON()">⬇ Backup Shoot State (.JSON)</button>
+              <button class="btn btn-danger" onclick="clearShootStateConfirm()">Reset Shoot State</button>
+            </div>
+          </div>
+
+          <div class="retro-grid">
+            <div class="form-card">
+              <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-amber);text-transform:uppercase;">
+                Log New Shoot Retrospective Entry
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="form-group">
+                  <label class="form-label">Planned vs. Actual Duration</label>
+                  <input type="text" class="form-input" id="retro-duration" placeholder="e.g. 120 min planned / 110 min actual" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Completion Rate</label>
+                  <input type="text" class="form-input" id="retro-completion" placeholder="e.g. 9/9 Reels + 11/11 B-Roll" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">What Worked Well (Batching, Prompts, Setup)</label>
+                <textarea class="form-textarea" id="retro-worked" rows="2" placeholder="e.g. Batching Desk Setup saved 25 mins..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">What Slowed Down the Shoot (Bottlenecks)</label>
+                <textarea class="form-textarea" id="retro-bottlenecks" rows="2" placeholder="e.g. Video 03 teleprompter hook took 4 takes..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Audio / Lighting / Framing Issues Observed</label>
+                <textarea class="form-textarea" id="retro-technical" rows="2" placeholder="e.g. Slight plosive on Video 05 before tilting mic..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Rule Update for Next Campaign Shoot</label>
+                <textarea class="form-textarea" id="retro-rule" rows="2" placeholder="e.g. Pre-load screen tabs on secondary phone prior to Block 1..."></textarea>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;">
+                <button class="btn btn-emerald" onclick="saveRetrospectiveEntry()">Save Entry &amp; Copy Markdown</button>
+                <span id="retro-save-status" style="font-family:var(--font-mono);font-size:11px;color:var(--accent-emerald);"></span>
+              </div>
+            </div>
+
+            <div class="form-card">
+              <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-sky);text-transform:uppercase;">
+                Living Knowledge Base (field_lessons_learned.md)
+              </div>
+              <pre id="lessons-learned-preview" style="flex:1;min-height:280px;max-height:420px;overflow-y:auto;background:var(--bg-surface);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary);white-space:pre-wrap;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+// Embedded Campaign Payload (Injected deterministically by field_coordinator_ui.py)
+let CAMPAIGN_DATA = __CAMPAIGN_DATA_JSON__;
+
+const STORAGE_KEY_PREFIX = "PULSE_FIELD_COORDINATOR_STATE_V2_";
+let shootState = {
+  shotsCaptured: {},      // { shot_uid: true/false }
+  shotBestTake: {},       // { shot_uid: "T1" | "T2" | "T3+" }
+  shotNotes: {},          // { shot_uid: "DJI_0058.MP4" }
+  reelsCompleted: {},     // { video_id: true/false }
+  propsStaged: {},        // { video_id: true/false }
+  preflightChecked: {},   // { pf_id: true/false }
+  soundbitesChecked: {},  // { "01_0": true/false }
+  strikesCount: {},       // { video_id: 0 | 1 | 2 | 3 }
+  voRecorded: {},         // { video_id: true/false }
+  voCleaned: {},          // { video_id: true/false }
+  clockRemainingSec: 7200,
+  activeVideoId: "01",
+  currentShotFilter: "ALL_ONSET",
+  prompterSpeed: 1.2,
+  prompterFontSize: 36,
+  prompterMirrored: false,
+  prompterShowCues: true,
+  studioSubMode: "prompter",
+  sidebarCollapsed: false
+};
+
+// Teleprompter Runtime State
+let prompterPlaying = false;
+let prompterRafId = null;
+let prompterLastTs = null;
+let prompterScrollY = 0;
+
+// 2-Hour Master Clock State
+let clockInterval = null;
+let clockRunning = false;
+
+// Overlay Countdown Timer State
+let overlayInterval = null;
+
+function getStorageKey() {
+  const cName = (CAMPAIGN_DATA && CAMPAIGN_DATA.campaign_name) ? CAMPAIGN_DATA.campaign_name : "DEFAULT";
+  return STORAGE_KEY_PREFIX + cName.replace(/[^a-zA-Z0-9_-]/g, "_");
+}
+
+function loadShootState() {
+  try {
+    const raw = localStorage.getItem(getStorageKey());
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      shootState = Object.assign({}, shootState, parsed);
+    }
+  } catch (e) {
+    console.warn("Could not read shootState from localStorage:", e);
+  }
+  if (
+    (!shootState.activeVideoId || !findLiveScript(shootState.activeVideoId)) &&
+    CAMPAIGN_DATA.live_scripts &&
+    CAMPAIGN_DATA.live_scripts.length > 0
+  ) {
+    shootState.activeVideoId = CAMPAIGN_DATA.live_scripts[0].video_id;
+  }
+}
+
+function saveShootState() {
+  try {
+    localStorage.setItem(getStorageKey(), JSON.stringify(shootState));
+  } catch (e) {
+    console.warn("Could not save shootState to localStorage:", e);
+  }
+  updateAllTelemetryAndBadges();
+  if (window.location.protocol.startsWith("http")) {
+    fetch("/api/state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(shootState)
+    }).catch(() => {});
+  }
+}
+
+function findLiveScript(videoId) {
+  if (!CAMPAIGN_DATA || !CAMPAIGN_DATA.live_scripts) return null;
+  return CAMPAIGN_DATA.live_scripts.find(s => s.video_id === videoId) || null;
+}
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function highlightSpokenEmphasis(text) {
+  const safe = escapeHtml(text);
+  const cuePlaceholders = [];
+  const cueMap = [
+    {
+      regex: /\[(?:EMPHASIZE|PUNCH)\]/gi,
+      html: '<span class="delivery-cue-pill cue-emphasize" title="Put crisp vocal weight and conviction on the words immediately following this badge">🎯 EMPHASIZE</span>'
+    },
+    {
+      regex: /\[(?:SHORT PAUSE|BEAT)\]/gi,
+      html: '<span class="delivery-cue-pill cue-short-pause" title="Take a quick ~0.3s micro-pause to let the stat or point land">⏸ SHORT PAUSE (0.3s)</span>'
+    },
+    {
+      regex: /\[PAUSE\]/gi,
+      html: '<span class="delivery-cue-pill cue-pause" title="Take a natural ~0.6s full breath pause before the next sentence">⏸ PAUSE · BREATH (0.6s)</span>'
+    },
+    {
+      regex: /\[(?:FLOW INTO NEXT LINE|LEAD-IN)\]/gi,
+      html: '<span class="delivery-cue-pill cue-flow" title="Keep your voice moving smoothly into the next clause without pausing at the comma">⤵ FLOW INTO NEXT LINE</span>'
+    },
+    {
+      regex: /\[(?:LOWER VOICE(?:\s*(?:—|--|-)\s*INSIDER TONE)?|WHISPER(?:\/DROP)?)\]/gi,
+      html: '<span class="delivery-cue-pill cue-whisper" title="Drop vocal volume &amp; pitch slightly—like sharing an insider truth">🔉 LOWER VOICE · INSIDER TONE</span>'
+    },
+    {
+      regex: /\[BREATH\]/gi,
+      html: '<span class="delivery-cue-pill cue-pause" title="Take a silent diaphragm breath">🫁 BREATH</span>'
+    }
+  ];
+
+  let tokenized = safe;
+  cueMap.forEach(item => {
+    tokenized = tokenized.replace(item.regex, () => {
+      const token = `@@CUE_TOKEN_${cuePlaceholders.length}@@`;
+      cuePlaceholders.push(item.html);
+      return token;
+    });
+  });
+
+  // Highlight actual spoken ALL-CAPS emphasis words & numeric figures (excluding cue tokens)
+  let highlighted = tokenized.replace(
+    /\b([A-Z]{2,}[A-Z0-9$%—-]*|\$[0-9,.]+|[0-9]+(?:\.[0-9]+)?(?:%|x|s|ms|dB|hrs|mins)?)\b/g,
+    (match) => {
+      if (match.startsWith("CUE_TOKEN_")) return match;
+      return `<span class="emphasis-word">${match}</span>`;
+    }
+  );
+
+  cuePlaceholders.forEach((pillHtml, idx) => {
+    highlighted = highlighted.replace(`@@CUE_TOKEN_${idx}@@`, pillHtml);
+  });
+
+  return highlighted;
+}
+
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+function initApp() {
+  loadShootState();
+
+  const hdrName = document.getElementById("hdr-campaign-name");
+  if (hdrName && CAMPAIGN_DATA.campaign_name) {
+    hdrName.textContent = CAMPAIGN_DATA.campaign_name;
+  }
+
+  // Restore sliders
+  const speedInput = document.getElementById("prompter-speed");
+  const sizeInput = document.getElementById("prompter-fontsize");
+  if (speedInput) speedInput.value = shootState.prompterSpeed || 1.2;
+  if (sizeInput) sizeInput.value = shootState.prompterFontSize || 36;
+  const speedVal = document.getElementById("prompter-speed-val");
+  const sizeVal = document.getElementById("prompter-fontsize-val");
+  if (speedVal) speedVal.textContent = Number(shootState.prompterSpeed || 1.2).toFixed(1) + "x";
+  if (sizeVal) sizeVal.textContent = (shootState.prompterFontSize || 36) + "px";
+
+  // Restore sidebar state
+  const layoutRoot = document.getElementById("prompter-layout-root");
+  if (layoutRoot) {
+    layoutRoot.classList.toggle("sidebar-collapsed", !!shootState.sidebarCollapsed);
+  }
+
+  // Sync manual scrolling on teleprompter viewport
+  const scroller = document.getElementById("teleprompter-scroll");
+  if (scroller) {
+    scroller.addEventListener("scroll", () => {
+      if (!prompterPlaying) {
+        prompterScrollY = scroller.scrollTop;
+      }
+      updatePrompterProgressAndActiveBeat();
+    }, { passive: true });
+  }
+
+  renderScriptSidebar();
+  selectActiveScript(shootState.activeVideoId, false);
+  switchStudioMode(shootState.studioSubMode || "prompter", false);
+  renderMasterShotlist();
+  renderPropsAndPreflight();
+  renderScheduleTimeline();
+  renderVoBooth();
+  renderLessonsLearned();
+  renderClockDisplay();
+  updateAllTelemetryAndBadges();
+}
+
+// ============================================================================
+// NAVIGATION & STUDIO SUB-MODES
+// ============================================================================
+function switchView(viewId) {
+  document.querySelectorAll(".view-panel").forEach(p => {
+    p.classList.toggle("active", p.id === viewId);
+  });
+  document.querySelectorAll(".nav-tab").forEach(t => {
+    t.classList.toggle("active", t.getAttribute("data-view") === viewId);
+  });
+  if (viewId !== "view-prompter" && prompterPlaying) {
+    stopPrompterScroll();
+  }
+}
+
+function switchStudioMode(mode, persist = true) {
+  shootState.studioSubMode = mode;
+  const modes = ["prompter", "coach", "shots"];
+  modes.forEach(m => {
+    const sub = document.getElementById("studio-sub-" + m);
+    const btn = document.getElementById("mode-btn-" + m);
+    if (sub) sub.classList.toggle("active", m === mode);
+    if (btn) btn.classList.toggle("active", m === mode);
+  });
+  if (mode !== "prompter" && prompterPlaying) {
+    stopPrompterScroll();
+  }
+  if (mode === "prompter") {
+    requestAnimationFrame(() => updatePrompterProgressAndActiveBeat());
+  }
+  if (persist) saveShootState();
+}
+
+function toggleScriptSidebar() {
+  shootState.sidebarCollapsed = !shootState.sidebarCollapsed;
+  const layoutRoot = document.getElementById("prompter-layout-root");
+  if (layoutRoot) {
+    layoutRoot.classList.toggle("sidebar-collapsed", shootState.sidebarCollapsed);
+  }
+  saveShootState();
+}
+
+// ============================================================================
+// TELEMETRY & PROGRESS COUNTERS
+// ============================================================================
+function updateAllTelemetryAndBadges() {
+  const allShots = (CAMPAIGN_DATA && CAMPAIGN_DATA.all_shots) ? CAMPAIGN_DATA.all_shots : [];
+  const liveScripts = (CAMPAIGN_DATA && CAMPAIGN_DATA.live_scripts) ? CAMPAIGN_DATA.live_scripts : [];
+  const isFacelessCampaign = liveScripts.length > 0 && liveScripts.every(s => s.is_faceless_reel || String(s.video_id).startsWith("RL-"));
+
+  const onSetShots = allShots.filter(s => s.is_on_set_spoken || s.capture_category === "AUDIO_ONLY_VO" || s.capture_category === "A_ROLL_ON_SET" || s.capture_category === "ON_SET_BROLL" || s.capture_category === "SCREEN_CAPTURE" || s.capture_category === "MOGRAPH_PLATE");
+  const pureARollShots = allShots.filter(s => s.capture_category === "AUDIO_ONLY_VO" || s.capture_category === "A_ROLL_ON_SET");
+  const onSetBrollShots = allShots.filter(s => s.capture_category === "ON_SET_BROLL" || s.overlay_category === "ON_SET_BROLL");
+  const screenCapShots = allShots.filter(s => s.capture_category === "SCREEN_CAPTURE" || s.overlay_category === "SCREEN_CAPTURE");
+  const stockArchiveShots = allShots.filter(s => s.capture_category === "MOGRAPH_PLATE" || s.capture_category === "STOCK_ARCHIVE" || s.overlay_category === "STOCK_ARCHIVE" || s.overlay_category === "MOGRAPH_PLATE");
+
+  const capturedOnSet = onSetShots.filter(s => shootState.shotsCaptured[s.shot_uid]).length;
+  const completedReels = liveScripts.filter(s => shootState.reelsCompleted[s.video_id]).length;
+
+  const stagedProps = liveScripts.filter(s => shootState.propsStaged[s.video_id]).length;
+  const preflightList = (CAMPAIGN_DATA && CAMPAIGN_DATA.preflight_checklist) ? CAMPAIGN_DATA.preflight_checklist : [];
+  const checkedPreflight = preflightList.filter(pf => shootState.preflightChecked[pf.id]).length;
+
+  const mographScripts = (CAMPAIGN_DATA && CAMPAIGN_DATA.mograph_scripts) ? CAMPAIGN_DATA.mograph_scripts : [];
+  const completedVo = mographScripts.filter(m => shootState.voRecorded[m.video_id]).length;
+
+  const elOnset = document.getElementById("stat-onset-shots");
+  if (elOnset) elOnset.textContent = `${capturedOnSet}/${onSetShots.length}`;
+
+  const elReels = document.getElementById("stat-aroll-reels");
+  if (elReels) elReels.textContent = `${completedReels}/${liveScripts.length}`;
+
+  const bPrompter = document.getElementById("badge-prompter-progress");
+  if (bPrompter) bPrompter.textContent = `${completedReels}/${liveScripts.length}`;
+
+  const bShotlist = document.getElementById("badge-shotlist-progress");
+  if (bShotlist) bShotlist.textContent = `${capturedOnSet}/${onSetShots.length}`;
+
+  const bProps = document.getElementById("badge-props-progress");
+  if (bProps) bProps.textContent = `${stagedProps + checkedPreflight}/${liveScripts.length + preflightList.length}`;
+
+  const bVo = document.getElementById("badge-vo-progress");
+  if (bVo) bVo.textContent = `${completedVo}/${mographScripts.length}`;
+
+  const propsCountLabel = document.getElementById("props-count-label");
+  if (propsCountLabel) propsCountLabel.textContent = String(liveScripts.length);
+
+  // Update dynamic Shotlist filter button labels
+  const fOnset = document.getElementById("filter-btn-onset");
+  if (fOnset) fOnset.textContent = isFacelessCampaign ? `Faceless Script Flow (${onSetShots.length})` : `On-Set Script Flow (${onSetShots.length})`;
+  const fAroll = document.getElementById("filter-btn-aroll");
+  if (fAroll) fAroll.textContent = isFacelessCampaign ? `Audio-Only VO Beats (${pureARollShots.length})` : `Direct Camera A-Roll (${pureARollShots.length})`;
+  const fBrollOnset = document.getElementById("filter-btn-broll-onset");
+  if (fBrollOnset) {
+    fBrollOnset.textContent = `On-Set B-Roll Inserts (${onSetBrollShots.length})`;
+    fBrollOnset.style.display = (isFacelessCampaign && onSetBrollShots.length === 0) ? "none" : "";
+  }
+  const fBrollScreen = document.getElementById("filter-btn-broll-screen");
+  if (fBrollScreen) fBrollScreen.textContent = `4K Screen Cap / UI (${screenCapShots.length})`;
+  const fMograph = document.getElementById("filter-btn-mograph");
+  if (fMograph) fMograph.textContent = `Studio Mograph Plates (${stockArchiveShots.length})`;
+  const fAll = document.getElementById("filter-btn-all");
+  if (fAll) fAll.textContent = `All Script Beats (${allShots.length})`;
+
+  const subSum = document.getElementById("shotlist-subtitle-summary");
+  if (subSum) {
+    subSum.textContent = isFacelessCampaign
+      ? `100% Faceless Production (${allShots.length} beats across ${liveScripts.length} reels) — Audio-Only VO (video stream stripped via ffmpeg -vn) paired with ${screenCapShots.length} 4K screen captures and ${stockArchiveShots.length} studio motion graphic plates.`
+      : `Unbroken chronological spoken script flow (${onSetShots.length} beats across ${liveScripts.length} reels) paired with ${onSetBrollShots.length} on-set B-roll inserts, ${screenCapShots.length} screen-caps, and ${stockArchiveShots.length} stock plates.`;
+  }
+
+  // Active script shot count pill
+  const activeScript = findLiveScript(shootState.activeVideoId);
+  const pillEl = document.getElementById("script-shots-count-pill");
+  if (activeScript && pillEl) {
+    const doneCount = (activeScript.shots || []).filter(sh => shootState.shotsCaptured[sh.shot_uid]).length;
+    pillEl.textContent = `${doneCount}/${(activeScript.shots || []).length}`;
+  }
+}
+
+// ============================================================================
+// VIEW 1: SCRIPT SIDEBAR, TELEPROMPTER, COACH & SCRIPT SHOTS
+// ============================================================================
+function renderScriptSidebar() {
+  const container = document.getElementById("prompter-script-list");
+  if (!container) return;
+  const scripts = (CAMPAIGN_DATA && CAMPAIGN_DATA.live_scripts) ? CAMPAIGN_DATA.live_scripts : [];
+
+  let currentBatch = "";
+  let html = "";
+
+  scripts.forEach(s => {
+    if (s.setup_batch_name !== currentBatch) {
+      currentBatch = s.setup_batch_name;
+      html += `<div class="batch-divider">${escapeHtml(currentBatch)}</div>`;
+    }
+    const isActive = s.video_id === shootState.activeVideoId;
+    const isDone = !!shootState.reelsCompleted[s.video_id];
+    const shots = s.shots || [];
+    const doneShots = shots.filter(sh => shootState.shotsCaptured[sh.shot_uid]).length;
+
+    html += `
+      <div class="script-card-item ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}"
+           onclick="selectActiveScript('${escapeHtml(s.video_id)}')">
+        <div class="script-card-top">
+          <span class="script-vid-badge">VIDEO ${escapeHtml(s.video_id)} ${isDone ? '✓' : ''}</span>
+          <span class="script-status-dot">${doneShots}/${shots.length} shots</span>
+        </div>
+        <div class="script-card-title">${escapeHtml(s.title)}</div>
+        <div class="script-card-meta">
+          <span>${s.target_duration_sec}s · ${s.speaking_pace_wpm} WPM</span>
+          <span>${escapeHtml(s.funnel_stage || 'GIVE')}</span>
+        </div>
+      </div>
+    `;
+  });
+
+  container.innerHTML = html;
+}
+
+function selectActiveScript(videoId, resetScroll = true) {
+  const script = findLiveScript(videoId);
+  if (!script) return;
+
+  stopPrompterScroll();
+  shootState.activeVideoId = videoId;
+
+  // Populate Context Header
+  const batchEl = document.getElementById("active-script-batch");
+  if (batchEl) batchEl.textContent = script.setup_batch_name;
+
+  const archEl = document.getElementById("active-script-archetype");
+  if (archEl) archEl.textContent = script.archetype || "Talking Head";
+
+  const paceEl = document.getElementById("active-script-pace");
+  if (paceEl) paceEl.textContent = `${script.speaking_pace_wpm} WPM · ${script.target_duration_sec}s`;
+
+  const titleEl = document.getElementById("active-script-title");
+  if (titleEl) titleEl.textContent = `Video ${script.video_id}: ${script.title}`;
+
+  const wEl = document.getElementById("spec-wardrobe");
+  if (wEl) wEl.textContent = script.wardrobe || "Smart-Casual";
+
+  const pEl = document.getElementById("spec-prop");
+  if (pEl) pEl.textContent = script.props_required || "None";
+
+  const hEl = document.getElementById("spec-visual-hook");
+  if (hEl) hEl.textContent = script.visual_hook || "Direct eye contact";
+
+  const completeBtn = document.getElementById("btn-mark-reel-complete");
+  if (completeBtn) {
+    const isCompleted = !!shootState.reelsCompleted[videoId];
+    completeBtn.classList.toggle("active", isCompleted);
+    completeBtn.textContent = isCompleted ? "✓ Reel Captured" : "Mark Complete";
+  }
+
+  renderTeleprompterBeats(script, resetScroll);
+  renderCoachWorkspace(script);
+  renderActiveScriptShots(script);
+  renderScriptSidebar();
+  saveShootState();
+}
+
+function renderTeleprompterBeats(script, resetScroll = true) {
+  const scroller = document.getElementById("teleprompter-scroll");
+  if (!scroller) return;
+
+  scroller.classList.toggle("mirrored", !!shootState.prompterMirrored);
+  const showCues = shootState.prompterShowCues !== false;
+  scroller.classList.toggle("hide-delivery-cues", !showCues);
+  const fontSize = shootState.prompterFontSize || 36;
+
+  const isFaceless = !!(script.is_faceless_reel || String(script.video_id).startsWith("RL-"));
+  const beatsSource = (script.teleprompter_beats && script.teleprompter_beats.length > 0)
+    ? script.teleprompter_beats
+    : (script.shots || []);
+
+  let html = "";
+
+  if (isFaceless) {
+    html += `
+      <div class="faceless-audio-banner">
+        <div>
+          <strong style="color:var(--accent-emerald);">🎙️ FACELESS REEL · AUDIO-ONLY EXTRACTION (<code>ffmpeg -vn</code>)</strong>
+          <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">
+            Even if you upload a video (<code>.mp4</code>/<code>.mov</code>) of yourself delivering this script, the camera video track is automatically stripped—only your cleaned <code>-14 LUFS</code> voiceover audio is used over 4K screen captures &amp; studio mograph.
+          </div>
+        </div>
+        <span class="cat-tag aroll">ZERO CAMERA A-ROLL</span>
+      </div>
+    `;
+  }
+
+  beatsSource.forEach((sh, idx) => {
+    const hasSpoken = sh.spoken_dialogue && sh.spoken_dialogue.trim().length > 0;
+    const isOnSet = sh.is_on_set_spoken || sh.capture_category === "AUDIO_ONLY_VO" || sh.capture_category === "A_ROLL_ON_SET" || sh.capture_category === "ON_SET_BROLL";
+    if (!hasSpoken && !isOnSet) return;
+
+    const framingText = sh.framing_spec || sh.layout_beat || "";
+    const directionText = sh.director_direction || sh.visual_action || "";
+    const cueHtml = (showCues && (framingText || directionText))
+      ? `<span class="prompter-cue">${escapeHtml(framingText)}${framingText && directionText ? " · " : ""}${escapeHtml(directionText)}</span>`
+      : "";
+
+    const bodyHtml = hasSpoken
+      ? `<div class="prompter-dialogue" style="font-size:${fontSize}px;">"${highlightSpokenEmphasis(sh.spoken_dialogue)}"</div>`
+      : `<div class="prompter-broll-note">[VISUAL / SFX BEAT — ${escapeHtml(directionText)}]</div>`;
+
+    html += `
+      <div class="prompter-beat ${idx === 0 ? 'active-beat' : ''}" data-beat-index="${idx}" onclick="jumpPrompterToBeat(this)">
+        <div class="prompter-beat-header">
+          <span class="prompter-time">BEAT ${escapeHtml(sh.shot_num || String(idx + 1).padStart(2, '0'))} · ${escapeHtml(sh.timestamp || '')}</span>
+          ${cueHtml}
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  });
+
+  // Final-Syllable Hold Marker at the bottom of the teleprompter
+  if (isFaceless) {
+    html += `
+      <div class="prompter-beat" style="border-left-color:var(--accent-emerald);background:rgba(16,185,129,0.05);text-align:center;" onclick="triggerHoldTimer()">
+        <div class="prompter-time" style="color:var(--accent-emerald);margin-bottom:6px;">END OF SCRIPT · SNAP-TO-BLACK AUDIO REVERB TAIL</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text-primary);">
+          Hold 1.0s of pure room silence after your final word so the stereo reverb tail blooms cleanly over black.
+        </div>
+      </div>
+    `;
+  } else {
+    html += `
+      <div class="prompter-beat" style="border-left-color:var(--accent-emerald);background:rgba(16,185,129,0.05);text-align:center;" onclick="triggerHoldTimer()">
+        <div class="prompter-time" style="color:var(--accent-emerald);margin-bottom:6px;">END OF SCRIPT · MANDATORY OUTRO FREEZE</div>
+        <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--text-primary);">
+          Hold eye contact with lens &amp; freeze in pure silence for 1.0 full second.
+        </div>
+      </div>
+    `;
+  }
+
+  scroller.innerHTML = html;
+
+  if (resetScroll) {
+    prompterScrollY = 0;
+    scroller.scrollTop = 0;
+  }
+  requestAnimationFrame(() => updatePrompterProgressAndActiveBeat());
+}
+
+function jumpPrompterToBeat(beatEl) {
+  const scroller = document.getElementById("teleprompter-scroll");
+  if (!scroller || !beatEl) return;
+  const targetTop = Math.max(0, beatEl.offsetTop - scroller.clientHeight * 0.26);
+  prompterScrollY = targetTop;
+  scroller.scrollTop = targetTop;
+  updatePrompterProgressAndActiveBeat();
+}
+
+function updatePrompterProgressAndActiveBeat() {
+  const scroller = document.getElementById("teleprompter-scroll");
+  if (!scroller) return;
+
+  const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+  const current = Math.min(maxScroll, Math.max(0, scroller.scrollTop));
+  const pct = maxScroll > 5 ? (current / maxScroll) * 100 : 0;
+
+  const fill = document.getElementById("prompter-progress-fill");
+  if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+
+  // Remaining time estimate based on pixel distance and current speed
+  const remEl = document.getElementById("prompter-remaining-time");
+  if (remEl) {
+    const pxLeft = Math.max(0, maxScroll - current);
+    const speedPxPerSec = 68 * (shootState.prompterSpeed || 1.2);
+    const secLeft = Math.ceil(pxLeft / Math.max(10, speedPxPerSec));
+    remEl.textContent = prompterPlaying ? `SCROLLING · ~${secLeft}s LEFT` : `PAUSED · ${Math.round(pct)}%`;
+  }
+
+  // Highlight the beat closest to the Eye-Line Focus Band (34% from top of container)
+  const eyelineOffset = scroller.scrollTop + scroller.clientHeight * 0.34;
+  const beats = scroller.querySelectorAll(".prompter-beat");
+  let activeIdx = 0;
+  beats.forEach((b, i) => {
+    const bTop = b.offsetTop;
+    const bBottom = bTop + b.offsetHeight;
+    if (eyelineOffset >= bTop - 40) {
+      activeIdx = i;
+    }
+  });
+  beats.forEach((b, i) => {
+    b.classList.toggle("active-beat", i === activeIdx);
+    b.classList.toggle("past-beat", i < activeIdx);
+  });
+}
+
+// ============================================================================
+// TELEPROMPTER SCROLL ENGINE (FIXED SUB-PIXEL + FLEXBOX OVERFLOW)
+// ============================================================================
+function togglePrompterScroll() {
+  if (document.activeElement && document.activeElement.tagName === "BUTTON") {
+    document.activeElement.blur();
+  }
+  if (shootState.studioSubMode !== "prompter") {
+    switchStudioMode("prompter", false);
+  }
+  if (prompterPlaying) {
+    stopPrompterScroll();
+  } else {
+    startPrompterScroll();
+  }
+}
+
+function startPrompterScroll() {
+  const scroller = document.getElementById("teleprompter-scroll");
+  if (!scroller) return;
+
+  // If already at the bottom, wrap back to top automatically so Play works immediately
+  const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+  if (maxScroll > 10 && scroller.scrollTop >= maxScroll - 12) {
+    scroller.scrollTop = 0;
+    prompterScrollY = 0;
+  } else {
+    prompterScrollY = scroller.scrollTop;
+  }
+
+  prompterPlaying = true;
+  prompterLastTs = null;
+  updatePlayButtonUI();
+  prompterRafId = requestAnimationFrame(prompterTick);
+}
+
+function stopPrompterScroll() {
+  prompterPlaying = false;
+  if (prompterRafId) {
+    cancelAnimationFrame(prompterRafId);
+    prompterRafId = null;
+  }
+  prompterLastTs = null;
+  updatePlayButtonUI();
+  updatePrompterProgressAndActiveBeat();
+}
+
+function prompterTick(timestamp) {
+  if (!prompterPlaying) return;
+  const scroller = document.getElementById("teleprompter-scroll");
+  if (!scroller) {
+    stopPrompterScroll();
+    return;
+  }
+
+  if (prompterLastTs !== null) {
+    const dtSec = Math.min(0.1, (timestamp - prompterLastTs) / 1000.0);
+    const speedMult = parseFloat(shootState.prompterSpeed) || 1.2;
+    const basePxPerSec = 68.0; // Calibrated studio reading speed at 1.0x
+    prompterScrollY += basePxPerSec * speedMult * dtSec;
+    scroller.scrollTop = prompterScrollY;
+
+    updatePrompterProgressAndActiveBeat();
+
+    const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+    if (maxScroll > 10 && prompterScrollY >= maxScroll - 2) {
+      stopPrompterScroll();
+      return;
+    }
+  }
+
+  prompterLastTs = timestamp;
+  prompterRafId = requestAnimationFrame(prompterTick);
+}
+
+function updatePlayButtonUI() {
+  const btn = document.getElementById("btn-scroll-play");
+  if (!btn) return;
+  if (prompterPlaying) {
+    btn.innerHTML = `⏸ Pause Scroll <span class="kbd-hint" style="color:#090A0F;background:rgba(0,0,0,0.18);">SPACE</span>`;
+    btn.classList.remove("btn-amber");
+    btn.classList.add("btn-emerald", "active");
+  } else {
+    btn.innerHTML = `▶ Play Scroll <span class="kbd-hint" style="color:#090A0F;background:rgba(0,0,0,0.18);">SPACE</span>`;
+    btn.classList.remove("btn-emerald", "active");
+    btn.classList.add("btn-amber");
+  }
+}
+
+function resetPrompterScroll() {
+  stopPrompterScroll();
+  const scroller = document.getElementById("teleprompter-scroll");
+  prompterScrollY = 0;
+  if (scroller) {
+    scroller.scrollTop = 0;
+  }
+  updatePrompterProgressAndActiveBeat();
+}
+
+function updatePrompterSpeed(val) {
+  const num = Math.max(0.4, Math.min(3.5, parseFloat(val) || 1.2));
+  shootState.prompterSpeed = num;
+  const label = document.getElementById("prompter-speed-val");
+  if (label) label.textContent = num.toFixed(1) + "x";
+  const input = document.getElementById("prompter-speed");
+  if (input && parseFloat(input.value) !== num) input.value = num;
+  updatePrompterProgressAndActiveBeat();
+  saveShootState();
+}
+
+function updatePrompterFontSize(val) {
+  const num = Math.max(24, Math.min(62, parseInt(val, 10) || 36));
+  shootState.prompterFontSize = num;
+  const label = document.getElementById("prompter-fontsize-val");
+  if (label) label.textContent = num + "px";
+  document.querySelectorAll(".prompter-dialogue").forEach(el => {
+    el.style.fontSize = num + "px";
+  });
+  saveShootState();
+}
+
+function toggleMirrorMode() {
+  shootState.prompterMirrored = !shootState.prompterMirrored;
+  const scroller = document.getElementById("teleprompter-scroll");
+  if (scroller) scroller.classList.toggle("mirrored", shootState.prompterMirrored);
+  const btn = document.getElementById("btn-mirror-toggle");
+  if (btn) btn.classList.toggle("btn-amber", shootState.prompterMirrored);
+  saveShootState();
+}
+
+function toggleDirectorCues() {
+  shootState.prompterShowCues = !shootState.prompterShowCues;
+  const btn = document.getElementById("btn-cue-toggle");
+  if (btn) btn.textContent = shootState.prompterShowCues ? "Cues: ON" : "Cues: OFF";
+  const script = findLiveScript(shootState.activeVideoId);
+  if (script) renderTeleprompterBeats(script, false);
+  saveShootState();
+}
+
+function toggleFullscreenPrompter() {
+  document.body.classList.toggle("fullscreen-prompter");
+  const isFs = document.body.classList.contains("fullscreen-prompter");
+  const btn = document.getElementById("btn-fullscreen-toggle");
+  if (btn) btn.textContent = isFs ? "✕ Exit Fullscreen" : "⛶ Fullscreen";
+}
+
+// ============================================================================
+// WEB AUDIO BEEP & ON-SET TIMERS (3-2-1 SLATE, 5s ROOM TONE, 1s END HOLD)
+// ============================================================================
+function playStudioTone(freq = 880, durationMs = 120, type = "sine") {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + durationMs / 1000);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + durationMs / 1000);
+  } catch (e) {}
+}
+
+function showPrompterOverlay(bigText, subText) {
+  const banner = document.getElementById("prompter-overlay-banner");
+  const bigEl = document.getElementById("overlay-big-num");
+  const subEl = document.getElementById("overlay-sub");
+  if (banner && bigEl && subEl) {
+    bigEl.textContent = bigText;
+    subEl.textContent = subText;
+    banner.classList.add("active");
+  }
+}
+
+function closePrompterOverlay() {
+  if (overlayInterval) {
+    clearInterval(overlayInterval);
+    overlayInterval = null;
+  }
+  const banner = document.getElementById("prompter-overlay-banner");
+  if (banner) banner.classList.remove("active");
+}
+
+function triggerSlateCountdown() {
+  stopPrompterScroll();
+  closePrompterOverlay();
+  let count = 3;
+  showPrompterOverlay("3", "ROLL CAMERA & DJI MIC MINI · PREPARE FOR CLAP SLATE");
+  playStudioTone(660, 140);
+
+  overlayInterval = setInterval(() => {
+    count--;
+    if (count > 0) {
+      showPrompterOverlay(String(count), "TAKE YOUR BREATH NOW · CLOSE MOUTH BEFORE 0:00");
+      playStudioTone(660, 140);
+    } else if (count === 0) {
+      showPrompterOverlay("CLAP!", "SHARP HAND CLAP FOR SYNC → PAUSE 0.3s → ACTION!");
+      playStudioTone(1320, 260, "triangle");
+    } else {
+      closePrompterOverlay();
+      resetPrompterScroll();
+      startPrompterScroll();
+    }
+  }, 1000);
+}
+
+function triggerRoomToneTimer() {
+  stopPrompterScroll();
+  closePrompterOverlay();
+  let rem = 5;
+  showPrompterOverlay("5.0s", "SILENT ROOM TONE CAPTURE (FOR CLEARERVOICE-STUDIO NOISE PROFILE)");
+  playStudioTone(520, 150);
+
+  overlayInterval = setInterval(() => {
+    rem--;
+    if (rem > 0) {
+      showPrompterOverlay(rem + ".0s", "HOLD COMPLETE SILENCE IN THE ROOM...");
+    } else {
+      playStudioTone(1040, 240);
+      showPrompterOverlay("DONE", "5s Room Tone Captured Cleanly.");
+      setTimeout(() => closePrompterOverlay(), 900);
+    }
+  }, 1000);
+}
+
+function triggerHoldTimer() {
+  stopPrompterScroll();
+  closePrompterOverlay();
+  showPrompterOverlay("HOLD 1.0s", "FREEZE EYE CONTACT ON LENS · ZERO MOVEMENT FOR SNAP-TO-BLACK OUTRO");
+  playStudioTone(740, 120);
+  overlayInterval = setTimeout(() => {
+    playStudioTone(1100, 220);
+    showPrompterOverlay("CUT ✓", "Clean 1.0s Final-Syllable Hold Completed!");
+    setTimeout(() => closePrompterOverlay(), 900);
+  }, 1150);
+}
+
+// ============================================================================
+// SUB-MODE 2: 3-STRIKE INTERVIEW COACH & SOUNDBITES
+// ============================================================================
+function renderCoachWorkspace(script) {
+  const vid = script.video_id;
+  const strikes = shootState.strikesCount[vid] || 0;
+  [1, 2, 3].forEach(n => {
+    const btn = document.getElementById("strike-btn-" + n);
+    if (!btn) return;
+    btn.className = "strike-pill";
+    if (strikes >= n) {
+      btn.classList.add("active-" + n);
+    }
+  });
+
+  const qContainer = document.getElementById("interview-questions-list");
+  if (qContainer) {
+    const qs = script.interview_questions || [];
+    qContainer.innerHTML = qs.map((q, i) => `
+      <div class="interview-q-card">
+        <div class="interview-q-num">Prompt 0${i + 1} · Ask Off-Camera</div>
+        <div class="interview-q-text">${escapeHtml(q)}</div>
+      </div>
+    `).join("");
+  }
+
+  const sbContainer = document.getElementById("soundbite-checklist");
+  if (sbContainer) {
+    const sbs = script.must_hit_soundbites || [];
+    sbContainer.innerHTML = sbs.map((sb, i) => {
+      const key = `${vid}_${i}`;
+      const isChecked = !!shootState.soundbitesChecked[key];
+      return `
+        <label class="soundbite-item ${isChecked ? 'checked' : ''}" onclick="toggleSoundbite('${key}', event)">
+          <input type="checkbox" ${isChecked ? 'checked' : ''} />
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--text-muted);text-transform:uppercase;">Must-Hit Soundbite 0${i + 1}</div>
+            <div style="font-size:13.5px;font-weight:600;color:var(--text-primary);margin-top:2px;">${escapeHtml(sb)}</div>
+          </div>
+        </label>
+      `;
+    }).join("");
+  }
+}
+
+function setStrikeCount(n) {
+  const vid = shootState.activeVideoId;
+  const current = shootState.strikesCount[vid] || 0;
+  shootState.strikesCount[vid] = (current === n) ? 0 : n;
+  const script = findLiveScript(vid);
+  if (script) renderCoachWorkspace(script);
+  if (shootState.strikesCount[vid] === 3 && shootState.studioSubMode !== "coach") {
+    switchStudioMode("coach");
+  }
+  saveShootState();
+}
+
+function toggleSoundbite(key, ev) {
+  if (ev) ev.preventDefault();
+  shootState.soundbitesChecked[key] = !shootState.soundbitesChecked[key];
+  const script = findLiveScript(shootState.activeVideoId);
+  if (script) renderCoachWorkspace(script);
+  saveShootState();
+}
+
+// ============================================================================
+// SUB-MODE 3: ACTIVE SCRIPT SHOTLIST & TAKES
+// ============================================================================
+function getCatBadgeHtml(cat) {
+  if (cat === "AUDIO_ONLY_VO") return `<span class="cat-tag aroll">🎙️ AUDIO-ONLY VO</span>`;
+  if (cat === "A_ROLL_ON_SET") return `<span class="cat-tag aroll">🗣️ A-ROLL ON-SET</span>`;
+  if (cat === "ON_SET_BROLL") return `<span class="cat-tag broll-onset">🎥 ON-SET B-ROLL</span>`;
+  if (cat === "SCREEN_CAPTURE") return `<span class="cat-tag broll-screen">💻 4K SCREEN-CAP</span>`;
+  return `<span class="cat-tag mograph">⚡ STUDIO MOGRAPH</span>`;
+}
+
+function renderActiveScriptShots(script) {
+  const tbody = document.getElementById("active-script-shots-tbody");
+  if (!tbody) return;
+  const shots = script.shots || [];
+
+  tbody.innerHTML = shots.map(sh => {
+    const uid = sh.shot_uid;
+    const isDone = !!shootState.shotsCaptured[uid];
+    const bestTake = shootState.shotBestTake[uid] || "";
+    const note = shootState.shotNotes[uid] || "";
+    const framingSpec = sh.framing_spec || sh.layout_beat;
+    const directorDir = sh.director_direction || sh.visual_action;
+
+    return `
+      <tr class="${isDone ? 'captured-row' : ''}">
+        <td>
+          <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleShotCaptured('${uid}', this.checked)" style="transform:scale(1.2);accent-color:var(--accent-emerald);cursor:pointer;" />
+        </td>
+        <td style="font-family:var(--font-mono);font-weight:700;color:var(--accent-amber);">${escapeHtml(sh.shot_uid)}</td>
+        <td style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary);">${escapeHtml(sh.timestamp)}</td>
+        <td>${getCatBadgeHtml(sh.capture_category)}</td>
+        <td>
+          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-amber);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:3px;">${escapeHtml(framingSpec)}</div>
+          <div style="font-size:12.5px;line-height:1.45;color:var(--text-primary);">${escapeHtml(directorDir)}</div>
+        </td>
+        <td style="font-size:12.5px;line-height:1.45;color:var(--text-primary);">
+          ${sh.spoken_dialogue ? `"${escapeHtml(sh.spoken_dialogue)}"` : `<span style="color:var(--text-muted);font-style:italic;">(Visual / SFX Only)</span>`}
+        </td>
+        <td>
+          <div class="take-btn-group">
+            ${["T1", "T2", "T3+"].map(t => `
+              <button class="take-btn ${bestTake === t ? 'selected' : ''}" onclick="setShotBestTake('${uid}', '${t}')">${t}</button>
+            `).join("")}
+          </div>
+        </td>
+        <td>
+          <input type="text" class="note-input" value="${escapeHtml(note)}" placeholder="Clip # / Note" onchange="setShotNote('${uid}', this.value)" />
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function toggleActiveReelCompleted() {
+  const vid = shootState.activeVideoId;
+  const nextState = !shootState.reelsCompleted[vid];
+  shootState.reelsCompleted[vid] = nextState;
+
+  const script = findLiveScript(vid);
+  if (script && script.shots) {
+    script.shots.forEach(sh => {
+      if (sh.is_on_set_spoken || sh.capture_category === "A_ROLL_ON_SET" || sh.capture_category === "ON_SET_BROLL") {
+        shootState.shotsCaptured[sh.shot_uid] = nextState;
+      }
+    });
+  }
+  selectActiveScript(vid, false);
+  renderMasterShotlist();
+  saveShootState();
+}
+
+// ============================================================================
+// VIEW 2: MASTER SHOTLIST & TRIAGE MATRIX
+// ============================================================================
+function setShotFilter(filterCode, btnEl) {
+  shootState.currentShotFilter = filterCode;
+  document.querySelectorAll(".filter-pill").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-filter") === filterCode);
+  });
+  renderMasterShotlist();
+}
+
+function renderMasterShotlist() {
+  const tbody = document.getElementById("master-shotlist-tbody");
+  if (!tbody) return;
+  const filter = shootState.currentShotFilter || "ALL_ONSET";
+  const query = (document.getElementById("shot-search-input")?.value || "").trim().toLowerCase();
+
+  const allShots = (CAMPAIGN_DATA && CAMPAIGN_DATA.all_shots) ? CAMPAIGN_DATA.all_shots : [];
+  const filtered = allShots.filter(sh => {
+    const isOnsetFlow = sh.is_on_set_spoken || sh.capture_category === "AUDIO_ONLY_VO" || sh.capture_category === "A_ROLL_ON_SET" || sh.capture_category === "ON_SET_BROLL" || sh.capture_category === "SCREEN_CAPTURE" || sh.capture_category === "MOGRAPH_PLATE";
+    if (filter === "ALL_ONSET" && !isOnsetFlow) return false;
+    if (filter === "A_ROLL" && sh.capture_category !== "A_ROLL_ON_SET" && sh.capture_category !== "AUDIO_ONLY_VO" && !sh.spoken_dialogue) return false;
+    if (filter === "B_ROLL_ONSET" && sh.capture_category !== "ON_SET_BROLL") return false;
+    if (filter === "B_ROLL_SCREEN" && sh.capture_category !== "SCREEN_CAPTURE" && sh.overlay_category !== "SCREEN_CAPTURE") return false;
+    if (filter === "MOGRAPH" && sh.capture_category !== "STOCK_ARCHIVE" && sh.capture_category !== "MOGRAPH_PLATE" && sh.overlay_category !== "STOCK_ARCHIVE" && sh.overlay_category !== "MOGRAPH_PLATE") return false;
+
+    if (query) {
+      const hay = `${sh.video_id} ${sh.shot_uid} ${sh.framing_spec || ''} ${sh.director_direction || ''} ${sh.visual_action} ${sh.spoken_dialogue} ${sh.props_required}`.toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+
+  tbody.innerHTML = filtered.map(sh => {
+    const uid = sh.shot_uid;
+    const isDone = !!shootState.shotsCaptured[uid];
+    const bestTake = shootState.shotBestTake[uid] || "";
+    const note = shootState.shotNotes[uid] || "";
+    const framingSpec = sh.framing_spec || sh.layout_beat;
+    const directorDir = sh.director_direction || sh.visual_action;
+
+    return `
+      <tr class="${isDone ? 'captured-row' : ''}">
+        <td>
+          <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleShotCaptured('${uid}', this.checked)" style="transform:scale(1.2);accent-color:var(--accent-emerald);cursor:pointer;" />
+        </td>
+        <td>
+          <button class="btn btn-xs" onclick="openScriptInStudio('${escapeHtml(sh.video_id)}')">Vid ${escapeHtml(sh.video_id)}</button>
+        </td>
+        <td style="font-family:var(--font-mono);font-weight:700;color:var(--accent-amber);">${escapeHtml(uid)}</td>
+        <td style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-secondary);">${escapeHtml(sh.timestamp)}</td>
+        <td>${getCatBadgeHtml(sh.capture_category)}</td>
+        <td style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">${escapeHtml(sh.setup_batch_id)}</td>
+        <td>
+          <div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--accent-amber);text-transform:uppercase;letter-spacing:0.03em;margin-bottom:3px;">${escapeHtml(framingSpec)}</div>
+          <div style="font-size:12.5px;line-height:1.45;color:var(--text-primary);">${escapeHtml(directorDir)}</div>
+        </td>
+        <td style="font-size:12.5px;line-height:1.45;color:var(--text-primary);">
+          ${sh.spoken_dialogue ? `"${escapeHtml(sh.spoken_dialogue)}"` : `<span style="color:var(--text-muted);font-style:italic;">(B-Roll / Visual)</span>`}
+        </td>
+        <td>
+          <div class="take-btn-group">
+            ${["T1", "T2", "T3+"].map(t => `
+              <button class="take-btn ${bestTake === t ? 'selected' : ''}" onclick="setShotBestTake('${uid}', '${t}')">${t}</button>
+            `).join("")}
+          </div>
+        </td>
+        <td>
+          <input type="text" class="note-input" value="${escapeHtml(note)}" placeholder="Clip # / Note" onchange="setShotNote('${uid}', this.value)" />
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function openScriptInStudio(videoId) {
+  selectActiveScript(videoId, true);
+  switchView("view-prompter");
+  switchStudioMode("prompter");
+}
+
+function toggleShotCaptured(uid, checked) {
+  shootState.shotsCaptured[uid] = !!checked;
+  const activeScript = findLiveScript(shootState.activeVideoId);
+  if (activeScript) renderActiveScriptShots(activeScript);
+  renderMasterShotlist();
+  renderScriptSidebar();
+  saveShootState();
+}
+
+function setShotBestTake(uid, takeCode) {
+  shootState.shotBestTake[uid] = (shootState.shotBestTake[uid] === takeCode) ? "" : takeCode;
+  shootState.shotsCaptured[uid] = true;
+  const activeScript = findLiveScript(shootState.activeVideoId);
+  if (activeScript) renderActiveScriptShots(activeScript);
+  renderMasterShotlist();
+  renderScriptSidebar();
+  saveShootState();
+}
+
+function setShotNote(uid, noteText) {
+  shootState.shotNotes[uid] = noteText;
+  saveShootState();
+}
+
+// ============================================================================
+// VIEW 3: PROPS STAGING & PRE-FLIGHT QA (WITH UNDO / REDO / UNCHECK ALL)
+// ============================================================================
+let propsHistoryStack = [];
+let propsRedoStack = [];
+
+function pushPropsHistorySnapshot() {
+  propsHistoryStack.push({
+    propsStaged: JSON.parse(JSON.stringify(shootState.propsStaged || {})),
+    preflightChecked: JSON.parse(JSON.stringify(shootState.preflightChecked || {}))
+  });
+  if (propsHistoryStack.length > 50) propsHistoryStack.shift();
+  propsRedoStack = [];
+  updatePropsUndoRedoButtons();
+}
+
+function updatePropsUndoRedoButtons() {
+  const undoBtn = document.getElementById("btn-props-undo");
+  const redoBtn = document.getElementById("btn-props-redo");
+  if (undoBtn) {
+    undoBtn.disabled = propsHistoryStack.length === 0;
+    undoBtn.style.opacity = propsHistoryStack.length === 0 ? "0.42" : "1";
+    undoBtn.style.pointerEvents = propsHistoryStack.length === 0 ? "none" : "auto";
+  }
+  if (redoBtn) {
+    redoBtn.disabled = propsRedoStack.length === 0;
+    redoBtn.style.opacity = propsRedoStack.length === 0 ? "0.42" : "1";
+    redoBtn.style.pointerEvents = propsRedoStack.length === 0 ? "none" : "auto";
+  }
+}
+
+function undoPropsAndPreflight() {
+  if (propsHistoryStack.length === 0) return;
+  propsRedoStack.push({
+    propsStaged: JSON.parse(JSON.stringify(shootState.propsStaged || {})),
+    preflightChecked: JSON.parse(JSON.stringify(shootState.preflightChecked || {}))
+  });
+  const prev = propsHistoryStack.pop();
+  shootState.propsStaged = prev.propsStaged;
+  shootState.preflightChecked = prev.preflightChecked;
+  updatePropsUndoRedoButtons();
+  renderPropsAndPreflight();
+  saveShootState();
+}
+
+function redoPropsAndPreflight() {
+  if (propsRedoStack.length === 0) return;
+  propsHistoryStack.push({
+    propsStaged: JSON.parse(JSON.stringify(shootState.propsStaged || {})),
+    preflightChecked: JSON.parse(JSON.stringify(shootState.preflightChecked || {}))
+  });
+  const next = propsRedoStack.pop();
+  shootState.propsStaged = next.propsStaged;
+  shootState.preflightChecked = next.preflightChecked;
+  updatePropsUndoRedoButtons();
+  renderPropsAndPreflight();
+  saveShootState();
+}
+
+function renderPropsAndPreflight() {
+  const propsGrid = document.getElementById("props-cards-grid");
+  const pfGrid = document.getElementById("preflight-cards-grid");
+  const scripts = (CAMPAIGN_DATA && CAMPAIGN_DATA.live_scripts) ? CAMPAIGN_DATA.live_scripts : [];
+  const pfItems = (CAMPAIGN_DATA && CAMPAIGN_DATA.preflight_checklist) ? CAMPAIGN_DATA.preflight_checklist : [];
+
+  if (propsGrid) {
+    propsGrid.innerHTML = scripts.map(s => {
+      const checked = !!shootState.propsStaged[s.video_id];
+      return `
+        <div class="prop-card ${checked ? 'checked' : ''}" onclick="togglePropStaged('${escapeHtml(s.video_id)}')">
+          <div class="prop-check-box">✓</div>
+          <div class="prop-body">
+            <div class="prop-vid-tag">VIDEO ${escapeHtml(s.video_id)} · ${escapeHtml(s.setup_batch_name)}</div>
+            <div class="prop-name">${escapeHtml(s.props_required)}</div>
+            <div class="prop-detail"><strong>0–3s Action:</strong> ${escapeHtml(s.visual_hook)}</div>
+            <div class="prop-detail" style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);">Wardrobe: ${escapeHtml(s.wardrobe)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  if (pfGrid) {
+    pfGrid.innerHTML = pfItems.map(pf => {
+      const checked = !!shootState.preflightChecked[pf.id];
+      return `
+        <div class="prop-card ${checked ? 'checked' : ''}" onclick="togglePreflightItem('${escapeHtml(pf.id)}')">
+          <div class="prop-check-box">✓</div>
+          <div class="prop-body">
+            <div class="prop-vid-tag">${escapeHtml(pf.group)}</div>
+            <div class="prop-name">${escapeHtml(pf.title)}</div>
+            <div class="prop-detail">${escapeHtml(pf.detail)}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  updatePropsUndoRedoButtons();
+}
+
+function togglePropStaged(videoId) {
+  pushPropsHistorySnapshot();
+  shootState.propsStaged[videoId] = !shootState.propsStaged[videoId];
+  renderPropsAndPreflight();
+  saveShootState();
+}
+
+function togglePreflightItem(pfId) {
+  pushPropsHistorySnapshot();
+  shootState.preflightChecked[pfId] = !shootState.preflightChecked[pfId];
+  renderPropsAndPreflight();
+  saveShootState();
+}
+
+function checkAllPropsAndPreflight() {
+  pushPropsHistorySnapshot();
+  const scripts = (CAMPAIGN_DATA && CAMPAIGN_DATA.live_scripts) ? CAMPAIGN_DATA.live_scripts : [];
+  const pfItems = (CAMPAIGN_DATA && CAMPAIGN_DATA.preflight_checklist) ? CAMPAIGN_DATA.preflight_checklist : [];
+  scripts.forEach(s => { shootState.propsStaged[s.video_id] = true; });
+  pfItems.forEach(pf => { shootState.preflightChecked[pf.id] = true; });
+  renderPropsAndPreflight();
+  saveShootState();
+}
+
+function uncheckAllPropsAndPreflight() {
+  pushPropsHistorySnapshot();
+  const scripts = (CAMPAIGN_DATA && CAMPAIGN_DATA.live_scripts) ? CAMPAIGN_DATA.live_scripts : [];
+  const pfItems = (CAMPAIGN_DATA && CAMPAIGN_DATA.preflight_checklist) ? CAMPAIGN_DATA.preflight_checklist : [];
+  scripts.forEach(s => { shootState.propsStaged[s.video_id] = false; });
+  pfItems.forEach(pf => { shootState.preflightChecked[pf.id] = false; });
+  renderPropsAndPreflight();
+  saveShootState();
+}
+
+// ============================================================================
+// VIEW 4: 2-HOUR TIME-BOXED SHOOT SCHEDULE
+// ============================================================================
+function renderScheduleTimeline() {
+  const list = document.getElementById("schedule-timeline-list");
+  if (!list) return;
+  const blocks = (CAMPAIGN_DATA && CAMPAIGN_DATA.schedule_blocks) ? CAMPAIGN_DATA.schedule_blocks : [];
+
+  list.innerHTML = blocks.map((b, idx) => {
+    const vids = (b.video_ids || []).map(vid => `
+      <button class="btn btn-xs btn-amber" onclick="openScriptInStudio('${escapeHtml(vid)}')">▶ Video ${escapeHtml(vid)}</button>
+    `).join(" ");
+
+    return `
+      <div class="timeline-card ${idx === 1 ? 'active-block' : ''}">
+        <div>
+          <div class="timeline-time">${escapeHtml(b.clock_window)}</div>
+          <div class="timeline-dur">${b.duration_mins} Mins · ${escapeHtml(b.batch_id)}</div>
+        </div>
+        <div>
+          <div class="timeline-title">${escapeHtml(b.title)}</div>
+          <div class="timeline-desc">${escapeHtml(b.description)}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">${vids}</div>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);border-left:1px solid var(--border-subtle);padding-left:14px;">
+          <div style="color:var(--accent-amber);margin-bottom:4px;">LIGHTING &amp; OPTICS</div>
+          <div>${escapeHtml(b.lighting_spec)}</div>
+          <div style="margin-top:4px;color:var(--text-muted);">${escapeHtml(b.camera_spec)}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ============================================================================
+// VIEW 5: FACELESS VO BOOTH & CAROUSELS
+// ============================================================================
+function renderVoBooth() {
+  const container = document.getElementById("vobooth-cards-list");
+  if (!container) return;
+  const mographs = (CAMPAIGN_DATA && CAMPAIGN_DATA.mograph_scripts) ? CAMPAIGN_DATA.mograph_scripts : [];
+
+  let html = mographs.map(m => {
+    const isRec = !!shootState.voRecorded[m.video_id];
+    const isClean = !!shootState.voCleaned[m.video_id];
+    const voLinesHtml = (m.full_vo_lines || []).map(l => `
+      <div style="padding:10px 14px;background:rgba(255,255,255,0.025);border-left:2px solid var(--accent-amber);border-radius:6px;margin-bottom:8px;line-height:1.5;">
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--accent-amber);margin-right:8px;">${escapeHtml(l.timestamp)}</span>
+        <span style="font-size:14.5px;font-weight:600;color:var(--text-primary);">"${highlightSpokenEmphasis(l.line)}"</span>
+      </div>
+    `).join("");
+
+    return `
+      <div class="form-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--accent-amber);">FACELESS MASTERCLASS / VO · VIDEO ${escapeHtml(m.video_id)} (${m.target_duration_sec}s · ${m.speaking_pace_wpm} WPM)</div>
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--text-primary);">${escapeHtml(m.title)}</div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn ${isRec ? 'btn-emerald active' : ''}" onclick="toggleVoState('${escapeHtml(m.video_id)}', 'voRecorded')">
+              ${isRec ? '✓ Raw VO / Video Uploaded' : '🎙 Mark Raw VO / Video Uploaded'}
+            </button>
+            <button class="btn ${isClean ? 'btn-sky active' : ''}" onclick="toggleVoState('${escapeHtml(m.video_id)}', 'voCleaned')">
+              ${isClean ? '✓ Audio Extracted &amp; 5-Stage Cleaned' : '✨ Mark 5-Stage Cleaned'}
+            </button>
+          </div>
+        </div>
+        <div style="margin-top:8px;">${voLinesHtml}</div>
+        <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);background:var(--bg-surface);padding:8px 12px;border-radius:6px;">
+          Audio-Only Cleanup (strips camera video via <code>ffmpeg -vn</code> if <code>.mp4/.mov</code> uploaded): <code>python src/production/studio_audio_cleanup.py "${escapeHtml(m.vo_output_dir)}/raw_take.mp4" -o "${escapeHtml(m.vo_output_dir)}/vo_${escapeHtml(m.video_id)}_master.wav" --audio-only</code>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = html;
+}
+
+function toggleVoState(videoId, field) {
+  shootState[field][videoId] = !shootState[field][videoId];
+  renderVoBooth();
+  saveShootState();
+}
+
+// ============================================================================
+// VIEW 6: RETROSPECTIVE & CSV/JSON EXPORT
+// ============================================================================
+function renderLessonsLearned() {
+  const pre = document.getElementById("lessons-learned-preview");
+  if (pre && CAMPAIGN_DATA) {
+    pre.textContent = CAMPAIGN_DATA.lessons_learned_markdown || "No lessons learned logged yet.";
+  }
+}
+
+function saveRetrospectiveEntry() {
+  const duration = document.getElementById("retro-duration")?.value || "120 mins";
+  const completion = document.getElementById("retro-completion")?.value || "9/9 Reels";
+  const worked = document.getElementById("retro-worked")?.value || "";
+  const bottlenecks = document.getElementById("retro-bottlenecks")?.value || "";
+  const technical = document.getElementById("retro-technical")?.value || "";
+  const rule = document.getElementById("retro-rule")?.value || "";
+
+  const entryMd = `\n\n### Shoot Retrospective (${new Date().toISOString().slice(0, 10)} — ${CAMPAIGN_DATA.campaign_name})\n- **Duration**: ${duration} (${completion})\n- **What Worked**: ${worked}\n- **Bottlenecks**: ${bottlenecks}\n- **Technical QA**: ${technical}\n- **New Field Rule**: ${rule}\n`;
+
+  CAMPAIGN_DATA.lessons_learned_markdown = (CAMPAIGN_DATA.lessons_learned_markdown || "") + entryMd;
+  renderLessonsLearned();
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(entryMd).catch(() => {});
+  }
+
+  if (window.location.protocol.startsWith("http")) {
+    fetch("/api/retro", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        campaign: CAMPAIGN_DATA.campaign_name,
+        duration: `${duration} (${completion})`,
+        worked: worked,
+        hindered: `${bottlenecks} | Tech: ${technical}`,
+        rule: rule
+      })
+    }).catch(() => {});
+  }
+
+  const statusEl = document.getElementById("retro-save-status");
+  if (statusEl) {
+    statusEl.textContent = "✓ Logged & Copied to Clipboard!";
+    setTimeout(() => { statusEl.textContent = ""; }, 4000);
+  }
+}
+
+function exportShotChecklistCSV() {
+  const allShots = (CAMPAIGN_DATA && CAMPAIGN_DATA.all_shots) ? CAMPAIGN_DATA.all_shots : [];
+  const headers = [
+    "Setup_Batch", "Video_ID", "Title", "Shot_Num", "Timestamp",
+    "Layout_Beat", "Capture_Mode", "Props_Required", "Visual_Action",
+    "Spoken_Dialogue_Cue", "Target_Input_Folder", "Captured_Status",
+    "Circle_Take", "Clip_Notes"
+  ];
+  const csvEscape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = [headers.map(csvEscape).join(",")];
+
+  allShots.forEach(sh => {
+    const uid = sh.shot_uid;
+    const status = shootState.shotsCaptured[uid] ? "CAPTURED" : "PENDING";
+    const take = shootState.shotBestTake[uid] || "";
+    const note = shootState.shotNotes[uid] || "";
+    rows.push([
+      sh.setup_batch_id,
+      "Video_" + sh.video_id,
+      sh.video_title,
+      sh.shot_num,
+      sh.timestamp,
+      sh.layout_beat,
+      sh.capture_category,
+      sh.props_required,
+      sh.visual_action,
+      sh.spoken_dialogue,
+      sh.input_dir,
+      status,
+      take,
+      note
+    ].map(csvEscape).join(","));
+  });
+
+  const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "SHOT_CHECKLIST_TRACKER.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportShootStateJSON() {
+  const blob = new Blob([JSON.stringify(shootState, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "field_coordinator_shoot_state.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearShootStateConfirm() {
+  if (!confirm("Reset all checkmarks, takes, and notes for this shoot?")) return;
+  localStorage.removeItem(getStorageKey());
+  window.location.reload();
+}
+
+// ============================================================================
+// 2-HOUR MASTER SHOOT COUNTDOWN CLOCK
+// ============================================================================
+function renderClockDisplay() {
+  const sec = Math.max(0, shootState.clockRemainingSec || 7200);
+  const hrs = Math.floor(sec / 3600);
+  const mins = Math.floor((sec % 3600) / 60);
+  const secs = sec % 60;
+  const fmt = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+  const el = document.getElementById("shoot-clock-display");
+  if (el) {
+    el.textContent = fmt;
+    el.classList.toggle("running", clockRunning);
+    el.classList.toggle("warning", sec < 900);
+  }
+
+  // Update active block indicator based on elapsed minutes
+  const elapsedMins = (7200 - sec) / 60.0;
+  const blockEl = document.getElementById("stat-active-block");
+  if (blockEl) {
+    if (elapsedMins < 15) blockEl.textContent = "BLK 0 · PREP";
+    else if (elapsedMins < 53) blockEl.textContent = "BLK 1 · DESK A1";
+    else if (elapsedMins < 67) blockEl.textContent = "BLK 2 · DESK A2";
+    else if (elapsedMins < 85) blockEl.textContent = "BLK 3 · EDIT SET";
+    else if (elapsedMins < 102) blockEl.textContent = "BLK 4 · SECTOR";
+    else if (elapsedMins < 115) blockEl.textContent = "BLK 5 · B-ROLL";
+    else blockEl.textContent = "BLK 6 · WRAP";
+  }
+}
+
+function toggleShootClock() {
+  const btn = document.getElementById("btn-clock-toggle");
+  if (clockRunning) {
+    clearInterval(clockInterval);
+    clockInterval = null;
+    clockRunning = false;
+    if (btn) btn.textContent = "Resume";
+  } else {
+    clockRunning = true;
+    if (btn) btn.textContent = "Pause";
+    clockInterval = setInterval(() => {
+      if (shootState.clockRemainingSec > 0) {
+        shootState.clockRemainingSec--;
+        renderClockDisplay();
+        if (shootState.clockRemainingSec % 10 === 0) saveShootState();
+      } else {
+        clearInterval(clockInterval);
+        clockRunning = false;
+      }
+    }, 1000);
+  }
+  renderClockDisplay();
+}
+
+function resetShootClock() {
+  if (clockInterval) clearInterval(clockInterval);
+  clockInterval = null;
+  clockRunning = false;
+  shootState.clockRemainingSec = 7200;
+  const btn = document.getElementById("btn-clock-toggle");
+  if (btn) btn.textContent = "Start";
+  renderClockDisplay();
+  saveShootState();
+}
+
+// ============================================================================
+// KEYBOARD SHORTCUTS (SPACE, R, F, M, UP/DOWN ARROWS)
+// ============================================================================
+window.addEventListener("keydown", (e) => {
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+  // Global Undo / Redo for Props & QA tab (Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z)
+  if ((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")) {
+    e.preventDefault();
+    if (e.shiftKey) {
+      redoPropsAndPreflight();
+    } else {
+      undoPropsAndPreflight();
+    }
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && (e.key === "y" || e.key === "Y")) {
+    e.preventDefault();
+    redoPropsAndPreflight();
+    return;
+  }
+
+  const isPrompterView = document.getElementById("view-prompter")?.classList.contains("active");
+  if (!isPrompterView) return;
+
+  if (e.code === "Space") {
+    e.preventDefault();
+    togglePrompterScroll();
+  } else if (e.key === "r" || e.key === "R") {
+    e.preventDefault();
+    resetPrompterScroll();
+  } else if (e.key === "f" || e.key === "F") {
+    e.preventDefault();
+    toggleFullscreenPrompter();
+  } else if (e.key === "m" || e.key === "M") {
+    e.preventDefault();
+    toggleMirrorMode();
+  } else if (e.key === "Escape") {
+    if (document.body.classList.contains("fullscreen-prompter")) {
+      toggleFullscreenPrompter();
+    }
+    closePrompterOverlay();
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    updatePrompterSpeed((parseFloat(shootState.prompterSpeed || 1.2) + 0.1).toFixed(1));
+  } else if (e.key === "ArrowDown") {
+    e.preventDefault();
+    updatePrompterSpeed((parseFloat(shootState.prompterSpeed || 1.2) - 0.1).toFixed(1));
+  }
+});
+
+window.addEventListener("DOMContentLoaded", initApp);
+</script>
+</body>
+</html>

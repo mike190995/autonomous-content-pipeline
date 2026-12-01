@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CAMPAIGN COMMAND // MARKETING, OFFER & ASSET DASHBOARD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-root: #07080B;
+    --bg-surface: #0D0F14;
+    --bg-card: #12151D;
+    --bg-elevated: #181C26;
+    --bg-glass: rgba(18, 21, 29, 0.85);
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-mid: rgba(255, 255, 255, 0.13);
+    --border-focus: rgba(255, 255, 255, 0.26);
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --accent-amber: #F59E0B;
+    --accent-amber-soft: rgba(245, 158, 11, 0.13);
+    --accent-amber-border: rgba(245, 158, 11, 0.35);
+    --accent-emerald: #10B981;
+    --accent-emerald-soft: rgba(16, 185, 129, 0.13);
+    --accent-emerald-border: rgba(16, 185, 129, 0.35);
+    --accent-sky: #38BDF8;
+    --accent-sky-soft: rgba(56, 189, 248, 0.13);
+    --accent-sky-border: rgba(56, 189, 248, 0.35);
+    --accent-violet: #A855F7;
+    --accent-violet-soft: rgba(168, 85, 247, 0.13);
+    --accent-violet-border: rgba(168, 85, 247, 0.35);
+    --accent-rose: #F43F5E;
+    --accent-rose-soft: rgba(244, 63, 94, 0.13);
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-soft: 0 12px 32px -8px rgba(0, 0, 0, 0.55);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background-color: var(--bg-root);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent-amber); }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.05), transparent 36%),
+      radial-gradient(circle at 88% 0%, rgba(245, 158, 11, 0.05), transparent 36%),
+      var(--bg-root);
+  }
+
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    min-height: 64px;
+    padding: 10px 24px;
+    background: rgba(13, 15, 20, 0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-badge {
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-sky-soft);
+    border: 1px solid var(--accent-sky-border);
+    color: var(--accent-sky);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .brand-title {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-surface);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    flex-wrap: wrap;
+  }
+
+  .nav-tab {
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-tab:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .nav-tab.active {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-mid);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .status-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--accent-emerald-soft);
+    border: 1px solid var(--accent-emerald-border);
+    color: var(--accent-emerald);
+  }
+
+  .btn-action {
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-mid);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-action:hover {
+    border-color: var(--accent-amber);
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
+  }
+
+  .main-container {
+    max-width: 1480px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px;
+    flex: 1;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* KPI Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .kpi-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+  }
+
+  .kpi-value {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .kpi-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Section Cards */
+  .section-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    margin-bottom: 22px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* 9-1-1 Ratio Bar */
+  .ratio-bar-track {
+    height: 16px;
+    width: 100%;
+    background: var(--bg-surface);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--border-subtle);
+    margin: 12px 0;
+  }
+
+  .ratio-seg-give { background: linear-gradient(90deg, #38BDF8, #0284C7); }
+  .ratio-seg-show { background: linear-gradient(90deg, #A855F7, #7E22CE); }
+  .ratio-seg-ask  { background: linear-gradient(90deg, #F59E0B, #D97706); }
+
+  .ratio-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .legend-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 14px;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .badge-give { background: var(--accent-sky-soft); color: var(--accent-sky); border: 1px solid var(--accent-sky-border); }
+  .badge-show { background: var(--accent-violet-soft); color: var(--accent-violet); border: 1px solid var(--accent-violet-border); }
+  .badge-ask  { background: var(--accent-amber-soft); color: var(--accent-amber); border: 1px solid var(--accent-amber-border); }
+  .badge-format { background: rgba(255,255,255,0.06); color: var(--text-primary); border: 1px solid var(--border-mid); }
+  .badge-ready { background: var(--accent-emerald-soft); color: var(--accent-emerald); border: 1px solid var(--accent-emerald-border); }
+  .badge-prep { background: var(--accent-amber-soft); color: var(--accent-amber); border: 1px solid var(--accent-amber-border); }
+
+  /* 4-Week Grid */
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 16px;
+  }
+
+  .week-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .week-card:hover {
+    border-color: var(--border-mid);
+  }
+
+  /* Offer Cards */
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 16px;
+  }
+
+  .offer-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--accent-amber-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .trigger-box {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px dashed var(--accent-amber);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent-amber);
+    font-weight: 700;
+  }
+
+  /* Filter Toolbar */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .input-search, .select-filter {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-mid);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 13px;
+  }
+
+  .input-search { min-width: 260px; flex: 1; }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  table.asset-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  table.asset-table th {
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  table.asset-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: top;
+    font-size: 13px;
+  }
+
+  table.asset-table tr.asset-row {
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  table.asset-table tr.asset-row:hover {
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  /* Props Grid */
+  .props-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  .prop-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  /* Slide-Over Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    display: none;
+  }
+
+  .drawer-backdrop.open { display: block; }
+
+  .drawer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(680px, 94vw);
+    height: 100dvh;
+    background: var(--bg-card);
+    border-left: 1px solid var(--border-mid);
+    z-index: 100;
+    padding: 24px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.24s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .drawer-panel.open { transform: translateX(0); }
+
+  .script-box {
+    background: var(--bg-root);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    color: var(--text-primary);
+    margin-top: 10px;
+  }
+
+  @media (max-width: 768px) {
+    .main-container { padding: 14px; }
+    .top-header { padding: 12px 14px; }
+    .kpi-grid, .weeks-grid, .offers-grid, .props-grid, .ratio-legend {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-header">
+    <div class="brand-cluster">
+      <span class="brand-badge">CAMPAIGN OS</span>
+      <div>
+        <div class="brand-title" id="hdr-campaign-name">Campaign Marketing & Management Dashboard</div>
+        <div class="brand-sub" id="hdr-value-prop">Core Value Proposition & 9-1-1 Portfolio Command</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" onclick="switchTab('overview')">📊 Strategy & 9-1-1 Funnel</button>
+      <button class="nav-tab" onclick="switchTab('offers')">🎯 Offers & Value Aligner</button>
+      <button class="nav-tab" onclick="switchTab('catalog')">🎬 Content & Title Matrix</button>
+      <button class="nav-tab" onclick="switchTab('props')">🧰 Campaign Props & Staging</button>
+      <button class="nav-tab" onclick="switchTab('research')">🔍 Keyword & Friction Intel</button>
+    </nav>
+
+    <div class="header-actions">
+      <span class="status-pill" id="hdr-status-pill">STATUS: DRAFT</span>
+      <a class="btn-action" href="field_coordinator_deck.html" title="Open On-Set Teleprompter & Shoot Deck">🎙️ Open Field Studio Deck</a>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- KPI STRIP -->
+    <section class="kpi-grid" id="kpi-strip"></section>
+
+    <!-- TAB 1: STRATEGY & 9-1-1 FUNNEL -->
+    <div class="tab-panel active" id="tab-overview">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Chris Do 9-1-1 Portfolio Ratio (`GIVE` : `SHOW` : `ASK`)</div>
+            <div class="section-subtitle" id="overview-core-thesis">Aligning every piece of content to our Core Value Proposition without random offer fatigue.</div>
+          </div>
+          <span class="badge badge-ask" id="overview-offer-cap-badge">MAX 4 OFFERS / MONTH</span>
+        </div>
+        <div class="ratio-bar-track" id="ratio-bar-track"></div>
+        <div class="ratio-legend" id="ratio-legend"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">4-Week Campaign Pillar & Value-Proposition Roadmap</div>
+            <div class="section-subtitle">Each week targets a specific search intent cluster, solves an audience friction point, and ladders into our locked offer.</div>
+          </div>
+        </div>
+        <div class="weeks-grid" id="weeks-roadmap-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: OFFERS & VALUE ALIGNER -->
+    <div class="tab-panel" id="tab-offers">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Campaign Offer Aligner (Phase 1.5 HITL Configuration)</div>
+            <div class="section-subtitle">Toggle between Mode A (1 Unified Master Offer across 4 Weekly Angles) and Mode B (4 Weekly Pillar Offers — Max 4/month).</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-action" onclick="setOfferMode('SINGLE_MASTER_OFFER')" id="btn-mode-master">Mode A: 1 Unified Master Offer</button>
+            <button class="btn-action" onclick="setOfferMode('WEEKLY_PILLAR_OFFERS')" id="btn-mode-weekly">Mode B: 4 Weekly Pillar Offers</button>
+          </div>
+        </div>
+        <div class="offers-grid" id="active-offers-grid"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Custom Offer Override Studio (Optional User-Defined Offer)</div>
+            <div class="section-subtitle">Have your own offer ready? Define or override an offer slot below (capped at 4 offers per 1-month campaign).</div>
+          </div>
+          <button class="btn-action" onclick="resetCustomOffers()">Reset to Data-Suggested</button>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-bottom:12px;">
+          <input class="input-search" id="custom-offer-name" placeholder="Offer Name (e.g. Antigravity Master Repo)" />
+          <input class="input-search" id="custom-offer-trigger" placeholder="Keyword Trigger (e.g. GEMINI)" />
+          <input class="input-search" id="custom-offer-deliverable" placeholder="Deliverable Stack (e.g. .GEMINI.md + 4 Skills)" />
+          <button class="btn-action" onclick="saveCustomOffer()" style="justify-content:center; border-color:var(--accent-emerald); color:var(--accent-emerald);">+ Apply Custom Offer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CONTENT & TITLE MATRIX -->
+    <div class="tab-panel" id="tab-catalog">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Master Campaign Content & Title Directory</div>
+            <div class="section-subtitle">Click any video or motion carousel to inspect its full spoken script, 0–7s hook, value-prop angle, aligned offer CTA, and required props.</div>
+          </div>
+          <span class="badge badge-format" id="catalog-count-badge">34 Assets</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" class="input-search" id="filter-search" placeholder="Search by ID, title, hook, keyword trigger, or prop..." oninput="renderCatalogTable()" />
+          <select class="select-filter" id="filter-week" onchange="renderCatalogTable()">
+            <option value="ALL">All Weeks (W1–W4)</option>
+            <option value="1">Week 1</option>
+            <option value="2">Week 2</option>
+            <option value="3">Week 3</option>
+            <option value="4">Week 4</option>
+          </select>
+          <select class="select-filter" id="filter-format" onchange="renderCatalogTable()">
+            <option value="ALL">All Formats</option>
+            <option value="LONGFORM">16:9 Longform Masterclass</option>
+            <option value="REEL">9:16 Vertical Reel</option>
+            <option value="CAROUSEL">4:5 Motion Carousel</option>
+          </select>
+          <select class="select-filter" id="filter-role" onchange="renderCatalogTable()">
+            <option value="ALL">All 9-1-1 Roles</option>
+            <option value="GIVE">GIVE (Pure Value)</option>
+            <option value="SHOW">SHOW (Proof / Case Study)</option>
+            <option value="ASK">ASK (Offer Pitch)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="asset-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Week</th>
+                <th>Title & Hook Preview</th>
+                <th>Format</th>
+                <th>9-1-1 Role</th>
+                <th>Archetype & Persona</th>
+                <th>Aligned Offer / CTA</th>
+                <th>Props Needed</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: CAMPAIGN PROPS & STAGING -->
+    <div class="tab-panel" id="tab-props">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Campaign Props, Set Staging, Live Demo Environments & Lead-Magnet Deliverables</div>
+            <div class="section-subtitle">Complete marketing & production checklist of every physical prop, software environment, and downloadable offer asset required across the campaign.</div>
+          </div>
+          <select class="select-filter" id="filter-prop-cat" onchange="renderPropsGrid()">
+            <option value="ALL">All Prop Categories</option>
+            <option value="PHYSICAL_STUDIO">A. Physical Studio & Set Props</option>
+            <option value="DIGITAL_DEMO_ENV">B. Live Software & Demo Environments</option>
+            <option value="OFFER_DELIVERABLE">C. Lead-Magnet & Offer Deliverables</option>
+            <option value="MOGRAPH_PACK">D. Motion Graphics & Audio Packs</option>
+          </select>
+        </div>
+        <div class="props-grid" id="props-grid"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: KEYWORD & FRICTION INTEL -->
+    <div class="tab-panel" id="tab-research">
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">4-Layer Topic, Keyword & Search Intent Intelligence</div>
+            <div class="section-subtitle">Zero-quota autocomplete intent expansion (`how to`, `mistake`, `vs`, `template/repo`) and deterministic opportunity scoring per week.</div>
+          </div>
+        </div>
+        <div class="weeks-grid" id="research-clusters-grid"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div>
+            <div class="section-title">Audience Comment Friction & Explicit Offer Signals</div>
+            <div class="section-subtitle">High-frequency viewer pain points and explicit asset requests mined from social listening.</div>
+          </div>
+        </div>
+        <div class="offers-grid" id="friction-signals-grid"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ASSET INSPECTOR DRAWER -->
+<div class="drawer-backdrop" id="drawer-backdrop" onclick="closeAssetDrawer()"></div>
+<aside class="drawer-panel" id="drawer-panel">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:16px;">
+    <div>
+      <div id="drw-badges" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;"></div>
+      <h2 style="font-family:var(--font-display); font-size:20px;" id="drw-title">Asset Title</h2>
+    </div>
+    <button class="btn-action" onclick="closeAssetDrawer()">✕ Close</button>
+  </div>
+  <div id="drw-body"></div>
+</aside>
+
+<script>
+const CAMPAIGN_DASHBOARD_DATA = __CAMPAIGN_DASHBOARD_JSON__;
+
+let activeOfferMode = localStorage.getItem('agy_campaign_offer_mode') || (CAMPAIGN_DASHBOARD_DATA.alignment_plan && CAMPAIGN_DASHBOARD_DATA.alignment_plan.offer_mode) || 'SINGLE_MASTER_OFFER';
+let customOffersOverride = JSON.parse(localStorage.getItem('agy_campaign_custom_offers') || 'null');
+let assetStatuses = JSON.parse(localStorage.getItem('agy_campaign_asset_statuses') || '{}');
+let propStatuses = JSON.parse(localStorage.getItem('agy_campaign_prop_statuses') || '{}');
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById('tab-' + tabId);
+  if (target) target.classList.add('active');
+  const btns = document.querySelectorAll('.nav-tab');
+  const mapIdx = { overview: 0, offers: 1, catalog: 2, props: 3, research: 4 };
+  if (btns[mapIdx[tabId]]) btns[mapIdx[tabId]].classList.add('active');
+}
+
+function getEffectiveOffers() {
+  const plan = CAMPAIGN_DASHBOARD_DATA.alignment_plan || {};
+  const suggested = plan.data_suggested_options || {};
+  if (customOffersOverride && customOffersOverride.length > 0) {
+    return customOffersOverride.slice(0, 4);
+  }
+  if (activeOfferMode === 'SINGLE_MASTER_OFFER' && suggested.unified_master_offer) {
+    const m = suggested.unified_master_offer;
+    return [{
+      offer_id: m.offer_id,
+      week: 0,
+      offer_name: m.offer_name,
+      trigger_keyword: m.trigger_keyword,
+      deliverable: m.deliverable,
+      value_prop_angle: m.core_value_prop,
+      delivery_mechanism: m.delivery_mechanism,
+      weekly_value_angles: m.weekly_value_angles || []
+    }];
+  }
+  return (suggested.weekly_pillar_offers || plan.active_offers || []).slice(0, 4);
+}
+
+function renderHeaderAndKPIs() {
+  const d = CAMPAIGN_DASHBOARD_DATA;
+  const plan = d.alignment_plan || {};
+  const alloc = plan.portfolio_911_allocation || {};
+  const offers = getEffectiveOffers();
+
+  document.getElementById('hdr-campaign-name').textContent = d.campaign_name || 'Campaign Marketing Dashboard';
+  document.getElementById('hdr-value-prop').textContent = d.core_value_prop || '';
+  document.getElementById('hdr-status-pill').textContent = 'ALIGNMENT: ' + (plan.document_status || 'APPROVED');
+  document.getElementById('overview-core-thesis').textContent = 'Core Value Proposition: ' + (d.core_value_prop || '');
+
+  const assets = d.assets || [];
+  const giveCount = assets.filter(a => a.portfolio_role === 'GIVE').length;
+  const showCount = assets.filter(a => a.portfolio_role === 'SHOW').length;
+  const askCount = assets.filter(a => a.portfolio_role === 'ASK').length;
+  const total = Math.max(assets.length, 1);
+
+  const kpiHtml = `
+    <div class="kpi-card">
+      <span class="kpi-label">Total Campaign Assets</span>
+      <span class="kpi-value">${assets.length}</span>
+      <span class="kpi-meta">${d.counts.longform} Longforms • ${d.counts.reels} Reels • ${d.counts.carousels} Carousels</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Active Locked Offers</span>
+      <span class="kpi-value" style="color:var(--accent-amber);">${offers.length} <span style="font-size:14px; color:var(--text-secondary);">/ 4 Max</span></span>
+      <span class="kpi-meta">Mode: ${activeOfferMode === 'SINGLE_MASTER_OFFER' ? '1 Unified Master Offer' : 'Weekly Pillar Offers'}</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">9-1-1 Portfolio Split</span>
+      <span class="kpi-value" style="color:var(--accent-sky);">${giveCount}G • ${showCount}S • ${askCount}A</span>
+      <span class="kpi-meta">${Math.round(giveCount/total*100)}% GIVE • ${Math.round(showCount/total*100)}% SHOW • ${Math.round(askCount/total*100)}% ASK</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Campaign Props & Envs</span>
+      <span class="kpi-value" style="color:var(--accent-emerald);">${(d.campaign_props || []).length}</span>
+      <span class="kpi-meta">Physical Set, Live Software & Offer Assets</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Keyword Opportunity</span>
+      <span class="kpi-value">${((d.research_brief && d.research_brief.master_opportunity) ? d.research_brief.master_opportunity.opportunity_score : 88.5)}<span style="font-size:14px; color:var(--text-secondary);">/100</span></span>
+      <span class="kpi-meta">Zero-Quota Search & Friction Triangulation</span>
+    </div>
+  `;
+  document.getElementById('kpi-strip').innerHTML = kpiHtml;
+
+  // 9-1-1 Bar
+  const gPct = (giveCount / total) * 100;
+  const sPct = (showCount / total) * 100;
+  const aPct = (askCount / total) * 100;
+  document.getElementById('ratio-bar-track').innerHTML = `
+    <div class="ratio-seg-give" style="width:${gPct}%" title="GIVE (${giveCount})"></div>
+    <div class="ratio-seg-show" style="width:${sPct}%" title="SHOW (${showCount})"></div>
+    <div class="ratio-seg-ask" style="width:${aPct}%" title="ASK (${askCount})"></div>
+  `;
+
+  const rules = plan.cta_rules_by_role || {};
+  document.getElementById('ratio-legend').innerHTML = `
+    <div class="legend-box">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span class="badge badge-give">GIVE (${giveCount} Assets • ${Math.round(gPct)}%)</span>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary);">Pure Value</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml((rules.GIVE && rules.GIVE.cta_rule) || 'Deliver full mechanism on screen. Close with bookmark/discussion prompt — zero keyword spam.')}</div>
+    </div>
+    <div class="legend-box">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span class="badge badge-show">SHOW (${showCount} Assets • ${Math.round(sPct)}%)</span>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary);">Live Proof</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml((rules.SHOW && rules.SHOW.cta_rule) || 'Demonstrate Before -> After benchmarks validating the core value proposition.')}</div>
+    </div>
+    <div class="legend-box">
+      <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+        <span class="badge badge-ask">ASK (${askCount} Assets • ${Math.round(aPct)}%)</span>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary);">Offer Conversion</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml((rules.ASK && rules.ASK.cta_rule) || 'Direct value-stack pitch for the locked campaign offer with exact keyword trigger.')}</div>
+    </div>
+  `;
+}
+
+function renderWeeksRoadmap() {
+  const d = CAMPAIGN_DASHBOARD_DATA;
+  const weeks = d.weekly_pillars || [];
+  const offers = getEffectiveOffers();
+  const assets = d.assets || [];
+
+  const html = weeks.map(w => {
+    const wAssets = assets.filter(a => Number(a.week) === Number(w.week));
+    const wGive = wAssets.filter(a => a.portfolio_role === 'GIVE').length;
+    const wShow = wAssets.filter(a => a.portfolio_role === 'SHOW').length;
+    const wAsk  = wAssets.filter(a => a.portfolio_role === 'ASK').length;
+
+    let activeTrigger = w.trigger_keyword || 'GEMINI';
+    let activeOfferName = w.offer_name || '';
+    if (offers.length === 1) {
+      activeTrigger = offers[0].trigger_keyword;
+      activeOfferName = offers[0].offer_name;
+    } else {
+      const matched = offers.find(o => Number(o.week) === Number(w.week)) || offers[0];
+      if (matched) {
+        activeTrigger = matched.trigger_keyword;
+        activeOfferName = matched.offer_name;
+      }
+    }
+
+    return `
+      <div class="week-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge badge-format">WEEK 0${w.week}</span>
+          <span class="badge badge-ready">Opportunity: ${w.opportunity_score || 86}/100</span>
+        </div>
+        <div style="font-family:var(--font-display); font-size:16px; font-weight:700;">${escapeHtml(w.title)}</div>
+        <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(w.value_prop_angle)}</div>
+        <div class="trigger-box">
+          🎯 Offer: ${escapeHtml(activeOfferName)}<br/>
+          🔑 Trigger: Comment "${escapeHtml(activeTrigger)}"
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px; border-top:1px solid var(--border-subtle); font-size:12px; color:var(--text-secondary);">
+          <span>${wAssets.length} Assets (${wGive} GIVE • ${wShow} SHOW • ${wAsk} ASK)</span>
+          <button class="btn-action" style="padding:4px 10px; font-size:11px;" onclick="filterCatalogByWeek('${w.week}')">View Week ${w.week} →</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('weeks-roadmap-grid').innerHTML = html;
+}
+
+function renderOffersTab() {
+  const offers = getEffectiveOffers();
+  const assets = CAMPAIGN_DASHBOARD_DATA.assets || [];
+
+  document.getElementById('btn-mode-master').style.borderColor = activeOfferMode === 'SINGLE_MASTER_OFFER' ? 'var(--accent-amber)' : 'var(--border-mid)';
+  document.getElementById('btn-mode-weekly').style.borderColor = activeOfferMode === 'WEEKLY_PILLAR_OFFERS' ? 'var(--accent-amber)' : 'var(--border-mid)';
+
+  const html = offers.map((off, idx) => {
+    const scopeLabel = (!off.week || Number(off.week) === 0) ? 'ALL 4 WEEKS (UNIFIED MASTER OFFER)' : `WEEK ${off.week} PILLAR OFFER`;
+    const linkedAsk = assets.filter(a => a.portfolio_role === 'ASK' && (!off.week || Number(off.week) === 0 || Number(a.week) === Number(off.week)));
+    const linkedShow = assets.filter(a => a.portfolio_role === 'SHOW' && (!off.week || Number(off.week) === 0 || Number(a.week) === Number(off.week)));
+
+    const anglesHtml = (off.weekly_value_angles || []).map(ang => `
+      <div style="padding:8px 10px; background:var(--bg-card); border-radius:8px; border:1px solid var(--border-subtle); font-size:12px;">
+        <strong style="color:var(--accent-sky);">Week ${ang.week}:</strong> ${escapeHtml(ang.weekly_angle_hook)}
+      </div>
+    `).join('');
+
+    return `
+      <div class="offer-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge badge-ask">${escapeHtml(scopeLabel)}</span>
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary);">Slot ${idx + 1} of 4 Max</span>
+        </div>
+        <div style="font-family:var(--font-display); font-size:18px; font-weight:700;">${escapeHtml(off.offer_name)}</div>
+        <div class="trigger-box">Comment Trigger: "${escapeHtml(off.trigger_keyword)}"</div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-bottom:4px;">Deliverable Value Stack</div>
+          <div style="font-size:13px; color:var(--text-primary);">${escapeHtml(off.deliverable)}</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-bottom:4px;">Value Proposition Angle</div>
+          <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(off.value_prop_angle)}</div>
+        </div>
+        ${anglesHtml ? `<div style="display:flex; flex-direction:column; gap:6px;"><div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); text-transform:uppercase;">4 Weekly Angles Framing This Master Offer</div>${anglesHtml}</div>` : ''}
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-bottom:6px;">Conversion & Proof Assets Driving This Offer</div>
+          <div class="chip-list">
+            ${linkedAsk.map(a => `<span class="chip" style="border-color:var(--accent-amber-border); color:var(--accent-amber);">ASK: ${escapeHtml(a.id)}</span>`).join('')}
+            ${linkedShow.map(a => `<span class="chip" style="border-color:var(--accent-violet-border); color:var(--accent-violet);">SHOW: ${escapeHtml(a.id)}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('active-offers-grid').innerHTML = html;
+}
+
+function setOfferMode(mode) {
+  activeOfferMode = mode;
+  customOffersOverride = null;
+  localStorage.setItem('agy_campaign_offer_mode', mode);
+  localStorage.removeItem('agy_campaign_custom_offers');
+  renderHeaderAndKPIs();
+  renderWeeksRoadmap();
+  renderOffersTab();
+  renderCatalogTable();
+}
+
+function saveCustomOffer() {
+  const name = document.getElementById('custom-offer-name').value.trim();
+  const trig = document.getElementById('custom-offer-trigger').value.trim().toUpperCase();
+  const deliv = document.getElementById('custom-offer-deliverable').value.trim();
+  if (!name || !trig) {
+    alert('Please provide both an Offer Name and Keyword Trigger.');
+    return;
+  }
+  const current = customOffersOverride ? [...customOffersOverride] : [];
+  if (current.length >= 4) {
+    alert('Maximum 4 offers allowed per 1-month campaign. Reset or replace an existing offer.');
+    return;
+  }
+  current.push({
+    offer_id: 'CUSTOM-0' + (current.length + 1),
+    week: current.length === 0 ? 0 : current.length + 1,
+    offer_name: name,
+    trigger_keyword: trig,
+    deliverable: deliv || CAMPAIGN_DASHBOARD_DATA.core_value_prop,
+    value_prop_angle: CAMPAIGN_DASHBOARD_DATA.core_value_prop,
+    delivery_mechanism: 'Custom User Offer -> Auto-DM & Pinned Vault Link'
+  });
+  customOffersOverride = current;
+  localStorage.setItem('agy_campaign_custom_offers', JSON.stringify(customOffersOverride));
+  document.getElementById('custom-offer-name').value = '';
+  document.getElementById('custom-offer-trigger').value = '';
+  document.getElementById('custom-offer-deliverable').value = '';
+  renderHeaderAndKPIs();
+  renderWeeksRoadmap();
+  renderOffersTab();
+  renderCatalogTable();
+}
+
+function resetCustomOffers() {
+  customOffersOverride = null;
+  localStorage.removeItem('agy_campaign_custom_offers');
+  renderHeaderAndKPIs();
+  renderWeeksRoadmap();
+  renderOffersTab();
+  renderCatalogTable();
+}
+
+function resolveAssetOfferSummary(asset) {
+  const offers = getEffectiveOffers();
+  let matched = offers[0] || { offer_name: 'Master Harness', trigger_keyword: 'GEMINI' };
+  if (offers.length > 1) {
+    matched = offers.find(o => Number(o.week) === Number(asset.week)) || offers[0];
+  }
+  if (asset.portfolio_role === 'GIVE') {
+    return `Pure Value (Zero Pitch) • Save & Discussion Close`;
+  }
+  if (asset.portfolio_role === 'SHOW') {
+    return `Proof Bridge → ${matched.offer_name}`;
+  }
+  return `🎯 Pitch: ${matched.offer_name} (Comment "${matched.trigger_keyword}")`;
+}
+
+function filterCatalogByWeek(weekNum) {
+  document.getElementById('filter-week').value = String(weekNum);
+  switchTab('catalog');
+  renderCatalogTable();
+}
+
+function renderCatalogTable() {
+  const assets = CAMPAIGN_DASHBOARD_DATA.assets || [];
+  const q = (document.getElementById('filter-search').value || '').toLowerCase().trim();
+  const wFilter = document.getElementById('filter-week').value;
+  const fFilter = document.getElementById('filter-format').value;
+  const rFilter = document.getElementById('filter-role').value;
+
+  const filtered = assets.filter(a => {
+    if (wFilter !== 'ALL' && String(a.week) !== wFilter) return false;
+    if (fFilter !== 'ALL' && a.format_category !== fFilter) return false;
+    if (rFilter !== 'ALL' && a.portfolio_role !== rFilter) return false;
+    if (q) {
+      const hay = `${a.id} ${a.title} ${a.hook_preview} ${a.archetype} ${a.voice_persona} ${(a.props_required || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById('catalog-count-badge').textContent = `${filtered.length} of ${assets.length} Assets`;
+
+  const rowsHtml = filtered.map(a => {
+    const roleClass = a.portfolio_role === 'ASK' ? 'badge-ask' : (a.portfolio_role === 'SHOW' ? 'badge-show' : 'badge-give');
+    const st = assetStatuses[a.id] || a.status || 'APPROVED';
+    const propsChips = (a.props_required || []).slice(0, 3).map(p => `<span class="chip">${escapeHtml(p)}</span>`).join('');
+    const offerSummary = resolveAssetOfferSummary(a);
+
+    return `
+      <tr class="asset-row" onclick="openAssetDrawer('${escapeHtml(a.id)}')">
+        <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent-sky); white-space:nowrap;">${escapeHtml(a.id)}</td>
+        <td style="font-family:var(--font-mono); white-space:nowrap;">W${a.week}</td>
+        <td>
+          <div style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">${escapeHtml(a.title)}</div>
+          <div style="font-size:12px; color:var(--text-secondary);">Hook: "${escapeHtml(a.hook_preview)}"</div>
+        </td>
+        <td style="white-space:nowrap;">
+          <span class="badge badge-format">${escapeHtml(a.format_badge)}</span>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-top:4px;">${escapeHtml(a.duration)}</div>
+        </td>
+        <td><span class="badge ${roleClass}">[ ${escapeHtml(a.portfolio_role)} ]</span></td>
+        <td>
+          <div style="font-family:var(--font-mono); font-size:11.5px; color:var(--text-primary);">${escapeHtml(a.archetype)}</div>
+          <div style="font-size:11.5px; color:var(--text-secondary);">${escapeHtml(a.voice_persona)}</div>
+        </td>
+        <td style="font-size:12px; color:var(--text-secondary); max-width:230px;">${escapeHtml(offerSummary)}</td>
+        <td><div class="chip-list">${propsChips || '<span class="chip">Studio Desk</span>'}</div></td>
+        <td onclick="event.stopPropagation();">
+          <select class="select-filter" style="padding:4px 8px; font-size:11px;" onchange="updateAssetStatus('${escapeHtml(a.id)}', this.value)">
+            <option value="SCRIPTED" ${st==='SCRIPTED'?'selected':''}>SCRIPTED</option>
+            <option value="APPROVED" ${st==='APPROVED'?'selected':''}>APPROVED</option>
+            <option value="FILMED" ${st==='FILMED'?'selected':''}>FILMED</option>
+            <option value="RENDERED" ${st==='RENDERED'?'selected':''}>RENDERED</option>
+            <option value="PUBLISHED" ${st==='PUBLISHED'?'selected':''}>PUBLISHED</option>
+          </select>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  document.getElementById('catalog-tbody').innerHTML = rowsHtml;
+}
+
+function updateAssetStatus(assetId, val) {
+  assetStatuses[assetId] = val;
+  localStorage.setItem('agy_campaign_asset_statuses', JSON.stringify(assetStatuses));
+}
+
+function openAssetDrawer(assetId) {
+  const a = (CAMPAIGN_DASHBOARD_DATA.assets || []).find(x => x.id === assetId);
+  if (!a) return;
+  const roleClass = a.portfolio_role === 'ASK' ? 'badge-ask' : (a.portfolio_role === 'SHOW' ? 'badge-show' : 'badge-give');
+  document.getElementById('drw-badges').innerHTML = `
+    <span class="badge badge-format">${escapeHtml(a.id)} • WEEK ${a.week}</span>
+    <span class="badge badge-format">${escapeHtml(a.format_badge)} (${escapeHtml(a.duration)})</span>
+    <span class="badge ${roleClass}">9-1-1 ROLE: ${escapeHtml(a.portfolio_role)}</span>
+    <span class="badge badge-ready">${escapeHtml(a.archetype)}</span>
+  `;
+  document.getElementById('drw-title').textContent = a.title;
+
+  const offerSummary = resolveAssetOfferSummary(a);
+  const propsList = (a.props_required || []).map(p => `<span class="chip">${escapeHtml(p)}</span>`).join('');
+  const shotsHtml = (a.shots || []).map(s => `
+    <div style="padding:10px; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:8px; margin-bottom:8px;">
+      <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--accent-sky); margin-bottom:4px;">
+        <span>${escapeHtml(s.timestamp)} • ${escapeHtml(s.layout_beat)}</span>
+        <span>${escapeHtml(s.capture_category)}</span>
+      </div>
+      <div style="font-size:12.5px; color:var(--text-primary); margin-bottom:4px;"><strong>Visual:</strong> ${escapeHtml(s.visual_action)}</div>
+      <div style="font-size:12px; color:var(--text-secondary);"><strong>Spoken:</strong> "${escapeHtml(s.spoken_dialogue)}"</div>
+    </div>
+  `).join('');
+
+  document.getElementById('drw-body').innerHTML = `
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div class="trigger-box">
+        <strong>Aligned Campaign Offer & CTA Strategy:</strong><br/>
+        ${escapeHtml(offerSummary)}<br/>
+        <span style="font-weight:400; color:var(--text-primary); font-size:12px;">Value-Prop Angle: ${escapeHtml(a.value_prop_angle || '')}</span>
+      </div>
+
+      <div>
+        <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-bottom:6px;">Required Campaign Props & Staging</div>
+        <div class="chip-list">${propsList || '<span class="chip">Standard Studio Setup</span>'}</div>
+      </div>
+
+      <div>
+        <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-bottom:6px;">0–7s Opening Hook</div>
+        <div style="padding:12px; background:var(--bg-surface); border-left:3px solid var(--accent-sky); border-radius:6px; font-size:13.5px;">
+          "${escapeHtml(a.hook_preview)}"
+        </div>
+      </div>
+
+      ${shotsHtml ? `<div><div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); text-transform:uppercase; margin-bottom:6px;">Beat-by-Beat Visual & Shot Breakdown (${(a.shots||[]).length} Beats)</div>${shotsHtml}</div>` : ''}
+
+      <div>
+        <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary); text-transform:uppercase;">Complete Spoken Script / Slide Copy</div>
+        <div class="script-box">${escapeHtml(a.full_text || a.hook_preview)}</div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('drawer-backdrop').classList.add('open');
+  document.getElementById('drawer-panel').classList.add('open');
+}
+
+function closeAssetDrawer() {
+  document.getElementById('drawer-backdrop').classList.remove('open');
+  document.getElementById('drawer-panel').classList.remove('open');
+}
+
+function renderPropsGrid() {
+  const props = CAMPAIGN_DASHBOARD_DATA.campaign_props || [];
+  const catFilter = document.getElementById('filter-prop-cat').value;
+  const filtered = props.filter(p => catFilter === 'ALL' || p.category === catFilter);
+
+  const html = filtered.map(p => {
+    const st = propStatuses[p.id] || p.status || 'READY';
+    const badgeClass = st === 'READY' ? 'badge-ready' : 'badge-prep';
+    const usedIn = (p.used_in_assets || []).map(id => `<span class="chip" style="cursor:pointer;" onclick="openAssetDrawer('${escapeHtml(id)}')">${escapeHtml(id)}</span>`).join('');
+
+    return `
+      <div class="prop-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge badge-format">${escapeHtml(p.category_label)}</span>
+          <button class="badge ${badgeClass}" style="cursor:pointer;" onclick="togglePropStatus('${escapeHtml(p.id)}')">${escapeHtml(st)}</button>
+        </div>
+        <div style="font-family:var(--font-display); font-size:16px; font-weight:700;">${escapeHtml(p.name)}</div>
+        <div style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(p.description)}</div>
+        <div style="margin-top:auto; padding-top:8px; border-top:1px solid var(--border-subtle);">
+          <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); text-transform:uppercase; margin-bottom:6px;">Used In (${(p.used_in_assets||[]).length} Assets)</div>
+          <div class="chip-list">${usedIn}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('props-grid').innerHTML = html;
+}
+
+function togglePropStatus(propId) {
+  const cur = propStatuses[propId] || 'READY';
+  const next = cur === 'READY' ? 'IN PREP' : 'READY';
+  propStatuses[propId] = next;
+  localStorage.setItem('agy_campaign_prop_statuses', JSON.stringify(propStatuses));
+  renderPropsGrid();
+}
+
+function renderResearchTab() {
+  const res = CAMPAIGN_DASHBOARD_DATA.research_brief || {};
+  const weekly = res.weekly_pillar_research || [];
+  const pain = res.pain_points_summary || {};
+
+  const wHtml = weekly.map(w => {
+    const cl = w.intent_clusters || {};
+    const opp = (w.opportunity && w.opportunity.opportunity_score) || 85.0;
+    const renderList = (arr) => (arr || []).slice(0, 3).map(x => `<li style="margin-left:16px; font-size:12px; color:var(--text-secondary);">${escapeHtml(x)}</li>`).join('');
+
+    return `
+      <div class="week-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge badge-give">WEEK 0${w.week} INTENT CLUSTER</span>
+          <span class="badge badge-ready">Score: ${opp}/100</span>
+        </div>
+        <div style="font-family:var(--font-display); font-size:15px; font-weight:700;">${escapeHtml(w.pillar_topic)}</div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--accent-amber);">🔑 Asset / Offer Search Intent (ASK Fuel)</div>
+          <ul>${renderList(cl.asset_template_intent)}</ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--accent-sky);">🛠️ Troubleshooting & Pain Intent (GIVE Fuel)</div>
+          <ul>${renderList(cl.pain_troubleshooting)}</ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:11px; color:var(--accent-violet);">⚖️ Comparison & Benchmark Intent (SHOW Fuel)</div>
+          <ul>${renderList(cl.comparison_vs)}</ul>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('research-clusters-grid').innerHTML = wHtml;
+
+  const signals = pain.offer_signals || [];
+  const questions = pain.priority_questions || [];
+  const sigHtml = [
+    ...signals.map(s => ({ type: 'EXPLICIT OFFER REQUEST', badge: 'badge-ask', text: s.text, likes: s.likes, author: s.author })),
+    ...questions.slice(0, 4).map(q => ({ type: 'AUDIENCE FRICTION QUESTION', badge: 'badge-give', text: q.text, likes: q.likes, author: q.author }))
+  ].map(item => `
+    <div class="prop-card">
+      <div style="display:flex; justify-content:space-between;">
+        <span class="badge ${item.badge}">${escapeHtml(item.type)}</span>
+        <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary);">👍 ${item.likes} Likes</span>
+      </div>
+      <div style="font-size:13.5px; color:var(--text-primary);">"${escapeHtml(item.text)}"</div>
+      <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">Source: ${escapeHtml(item.author)}</div>
+    </div>
+  `).join('');
+  document.getElementById('friction-signals-grid').innerHTML = sigHtml;
+}
+
+function initDashboard() {
+  renderHeaderAndKPIs();
+  renderWeeksRoadmap();
+  renderOffersTab();
+  renderCatalogTable();
+  renderPropsGrid();
+  renderResearchTab();
+}
+
+initDashboard();
+</script>
+</body>
+</html>

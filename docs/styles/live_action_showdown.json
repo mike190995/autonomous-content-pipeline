@@ -1,0 +1,53 @@
+{
+  "style_id": "live_action_showdown",
+  "style_name": "High-Velocity Live Action Showdown",
+  "base_archetype": "A4",
+  "typography": {
+    "primary_font": "Plus Jakarta Sans",
+    "secondary_font": "Instrument Serif",
+    "pairings": "Plus Jakarta Sans, Instrument Serif",
+    "scale_ratio": 2.6,
+    "max_text_slots": 2,
+    "max_words_per_frame": 5,
+    "alignment": "asymmetric_left",
+    "casing": "Sentence case"
+  },
+  "motion_physics": {
+    "easing_curve": "cubic-bezier(0.85, 0, 0.15, 1)",
+    "entry_duration_ms": 220,
+    "frame_step_fps": 60,
+    "ambient_drift": "1.0x -> 6.5x -> 1.0x Bezier optical-flow speed-ramp between live cuts",
+    "transition_type": "speed_ramp"
+  },
+  "stage_and_camera": {
+    "background_texture": "live_action_full_bleed_#111111",
+    "palette": {
+      "bg": "#111111",
+      "bg_secondary": "#1F1F1F",
+      "fg": "#FFFFFF",
+      "accent": "#F59E0B",
+      "accent_secondary": "#EF4444",
+      "surface": "#1A1A1A"
+    },
+    "camera_rig": "whip_pan_cuts",
+    "negative_space_pct": 30
+  },
+  "asset_policy": {
+    "primary_asset_type": "live_footage",
+    "materiality_pass": "none",
+    "primitive_ban_rule": "Use full-bleed 9:16 live footage with 1 compact top-left competitor badge and borderless lower-third captions.",
+    "banned_primitives": [
+      "ui_components",
+      "stacked_vertical_cards",
+      "opaque_subtitle_pill_box"
+    ]
+  },
+  "audio_grammar": {
+    "sfx_palette": "fast whip-pan whoosh, crisp physical foley transient, subtle sub-bass impact",
+    "music_rules": "percussive kinetic rhythm bed, punchy kick transient, -18dB vocal ducking",
+    "banned_audio": [
+      "sleepy ambient drone",
+      "sci-fi UI blip"
+    ]
+  }
+}

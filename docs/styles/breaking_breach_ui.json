@@ -1,0 +1,55 @@
+{
+  "style_id": "breaking_breach_ui",
+  "style_name": "BreakingBreach Interactive UI Illustrator",
+  "base_archetype": "A1",
+  "typography": {
+    "primary_font": "Plus Jakarta Sans",
+    "secondary_font": "Instrument Serif",
+    "pairings": "Plus Jakarta Sans, Instrument Serif",
+    "scale_ratio": 3.4,
+    "max_text_slots": 2,
+    "max_words_per_frame": 8,
+    "alignment": "dynamic",
+    "casing": "Sentence case"
+  },
+  "motion_physics": {
+    "easing_curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "entry_duration_ms": 380,
+    "frame_step_fps": 60,
+    "ambient_drift": "1.00x -> 1.16x smooth camera push-in onto active UI toggle",
+    "transition_type": "scale_slam"
+  },
+  "stage_and_camera": {
+    "background_texture": "radial_navy_studio_#0B1021",
+    "palette": {
+      "bg": "#0B1021",
+      "bg_secondary": "#141E38",
+      "fg": "#F8FAFC",
+      "accent": "#38BDF8",
+      "accent_secondary": "#F59E0B",
+      "surface": "#162240"
+    },
+    "camera_rig": "z_push_in",
+    "negative_space_pct": 50
+  },
+  "asset_policy": {
+    "primary_asset_type": "ui_component",
+    "materiality_pass": "none",
+    "primitive_ban_rule": "Render 1 frameless interactive UI component per beat with SVGL/Iconify icons; never stack >= 3 rounded wrapper cards or draw raw SVG stick figures.",
+    "banned_primitives": [
+      "raw_svg_shapes",
+      "stacked_vertical_cards",
+      "corner_crosshairs",
+      "telemetry_slashes"
+    ]
+  },
+  "audio_grammar": {
+    "sfx_palette": "dry glass UI click, subtle air whoosh, crisp tactile switch pop",
+    "music_rules": "minimal dark electronic pulse, tight sub-bass groove, -18dB sidechain ducking",
+    "banned_audio": [
+      "acoustic country guitar",
+      "cartoon boing",
+      "harsh white-noise riser"
+    ]
+  }
+}
